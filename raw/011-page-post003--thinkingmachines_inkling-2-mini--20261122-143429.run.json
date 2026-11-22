@@ -1,0 +1,13 @@
+{
+  "seconds": 155.97,
+  "output": "raw/011-page-post003--thinkingmachines_inkling-2-mini--20261122-143429.md",
+  "stats": {
+    "input_tokens": 7973,
+    "total_output_tokens": 3857,
+    "reasoning_output_tokens": 102,
+    "tokens_per_second": 30.283798777099992,
+    "time_to_first_token_seconds": 28.463786
+  },
+  "has_message": true,
+  "image": "posts/003/capybara.png"
+}

@@ -1,0 +1,13 @@
+{
+  "prompt": "prompts/008-inkling-html-test.md",
+  "output": "raw/008-inkling-html-test--thinkingmachines_inkling-2-mini--20261122-112758.md",
+  "seconds": 49.81,
+  "stats": {
+    "input_tokens": 260,
+    "total_output_tokens": 1610,
+    "reasoning_output_tokens": 1014,
+    "tokens_per_second": 32.81862015508746,
+    "time_to_first_token_seconds": 0.769887
+  },
+  "has_message": true
+}

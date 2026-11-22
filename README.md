@@ -24,6 +24,8 @@ A blog about running AI models locally, built by local AI models. Working title.
 
 ## Workflow
 
+Upcoming topics and test ideas: [ROADMAP.md](ROADMAP.md).
+
 1. Write the prompt in `prompts/`.
 2. `./run.sh prompts/NNN-name.md [model-id]` (LM Studio must be running with the model available).
 3. Copy the files out of the raw reply. Claude reviews them and fixes only what blocks reading.

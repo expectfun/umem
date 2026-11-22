@@ -1,0 +1,19 @@
+{
+  "model": "thinkingmachines/inkling-2-mini",
+  "temperature": 0.3,
+  "max_tokens": 3000,
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are helping a writer organize a rough dictated brief. Preserve what the writer knows, does not know, and has not decided. Do not invent a product specification or write the blog post.\n\nReturn three short lists: Established observations; Open questions or decisions; One useful next experiment. The next experiment must be small enough to do in one sitting. Do not recommend publishing anything yet. No other sections.\n\n## Rough brief\n\nI need a third post for my blog about using local AI. Inkling 2 Mini is new and I've tried it a bit, but I haven't tested it deeply or worked with it extensively. I also briefly used a local video upscaler in a video project. I've spent more time generating images in Draw Things, though I don't feel like an expert. I've tried Pi, Happy, and LM Studio Bionic a bit, but I don't know how they compare. I might write first impressions of Inkling now, Draw Things next, and a harness comparison after that. That's a tentative sequence, not a promise. I have not decided which concrete task to give Inkling. I want an honest account of what I personally tried, not a benchmark ranking or a review pretending to be exhaustive. I haven't chosen the title or written the third post. I'm open to letting Inkling build the page after I dictate the actual text."
+    },
+    {
+      "role": "assistant",
+      "content": "**Established observations**\n- Third blog post is about using local AI; the writer wants an honest account of what they personally tried, not a benchmark ranking or exhaustive review.\n- Inkling 2 Mini is new and has been tried only briefly \u2014 not deeply or extensively.\n- A local video upscaler was used briefly in a video project.\n- More time went into image generation in Draw Things, but the writer does not feel like an expert there.\n- Pi, Happy, and LM Studio Bionic were each tried a bit; their comparison is unknown.\n\n**Open questions or decisions**\n- Which concrete task to give Inkling (not chosen).\n- Post order: tentative as Inkling first impressions now, Draw Things next, then a harness comparison \u2014 not a promise.\n- Title and actual third-post text are undecided/unwritten.\n- Whether to let Inkling build the page after dictation is open.\n\n**One useful next experiment**\n- Pick one small bounded task for Inkling 2 Mini and run it once in a single sitting, jotting down what worked, failed, or felt unclear \u2014 enough to judge whether first impressions are worth writing now.\n"
+    },
+    {
+      "role": "user",
+      "content": "Your summary preserved my uncertainty, but your next experiment was only \"pick one small bounded task.\" That leaves me with the decision I asked for help making.\n\nPropose ONE concrete experiment I could do in about 20 minutes, using the blog or image-generation material already mentioned. It must test Inkling as a local text/code model, not require image generation by Inkling or any new installation. Do not assume I have already chosen it.\n\nGive me the exact prompt I could paste, the minimal input I need to supply, and two observable success/failure checks. I want an actual candidate task, not advice to choose one. Do not write my blog post or claim a result before running the experiment. Keep it under 250 words."
+    }
+  ]
+}

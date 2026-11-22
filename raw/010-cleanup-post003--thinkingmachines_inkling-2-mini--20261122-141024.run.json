@@ -1,0 +1,13 @@
+{
+  "seconds": 672.24,
+  "output": "raw/010-cleanup-post003--thinkingmachines_inkling-2-mini--20261122-141024.md",
+  "stats": {
+    "input_tokens": 6567,
+    "total_output_tokens": 16000,
+    "reasoning_output_tokens": 15998,
+    "tokens_per_second": 24.649224047464987,
+    "time_to_first_token_seconds": 23.123849999999997
+  },
+  "has_message": false,
+  "image": null
+}

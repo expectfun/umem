@@ -1,0 +1,13 @@
+{
+  "prompt": "prompts/007-inkling-brief-test.md",
+  "output": "raw/007-inkling-brief-test--thinkingmachines_inkling-2-mini--20261122-112729.md",
+  "seconds": 29.23,
+  "stats": {
+    "input_tokens": 317,
+    "total_output_tokens": 937,
+    "reasoning_output_tokens": 675,
+    "tokens_per_second": 33.01067398027083,
+    "time_to_first_token_seconds": 0.8472540000000001
+  },
+  "has_message": true
+}

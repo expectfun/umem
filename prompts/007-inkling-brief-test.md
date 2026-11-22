@@ -1,0 +1,7 @@
+You are helping a writer organize a rough dictated brief. Preserve what the writer knows, does not know, and has not decided. Do not invent a product specification or write the blog post.
+
+Return three short lists: Established observations; Open questions or decisions; One useful next experiment. The next experiment must be small enough to do in one sitting. Do not recommend publishing anything yet. No other sections.
+
+## Rough brief
+
+I need a third post for my blog about using local AI. Inkling 2 Mini is new and I've tried it a bit, but I haven't tested it deeply or worked with it extensively. I also briefly used a local video upscaler in a video project. I've spent more time generating images in Draw Things, though I don't feel like an expert. I've tried Pi, Happy, and LM Studio Bionic a bit, but I don't know how they compare. I might write first impressions of Inkling now, Draw Things next, and a harness comparison after that. That's a tentative sequence, not a promise. I have not decided which concrete task to give Inkling. I want an honest account of what I personally tried, not a benchmark ranking or a review pretending to be exhaustive. I haven't chosen the title or written the third post. I'm open to letting Inkling build the page after I dictate the actual text.

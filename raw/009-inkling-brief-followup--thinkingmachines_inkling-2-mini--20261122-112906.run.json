@@ -1,0 +1,13 @@
+{
+  "seconds": 29.38,
+  "output": "raw/009-inkling-brief-followup--thinkingmachines_inkling-2-mini--20261122-112906.md",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 733,
+    "completion_tokens": 941,
+    "total_tokens": 1674,
+    "completion_tokens_details": {
+      "reasoning_tokens": 540
+    }
+  }
+}

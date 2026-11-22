@@ -1,0 +1,29 @@
+{
+  "id": "chatcmpl-y97xfkuvblhbloxq34glt",
+  "object": "chat.completion",
+  "created": 1795332546,
+  "model": "thinkingmachines/inkling-2-mini",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "Candidate experiment (not a decision): use the rough brief itself as input and ask Inkling to separate what is stated from what is not.\n\nMinimal input you supply: paste this short text into Inkling — your own dictated brief, or just these lines: “Inkling 2 Mini is new; tried briefly, not deeply. Local video upscaler used briefly in a video project. More time spent generating images in Draw Things; not an expert. Pi, Happy, and LM Studio Bionic tried a bit; comparison unknown. Tentative order: Inkling now, Draw Things next, harness comparison after. No concrete task chosen for Inkling. Wants honest personal account, not benchmark/review. Title and third post unwritten. Open to letting Inkling build the page later.”\n\nExact prompt to paste:\n“Using only the text above, produce three short lists: (1) established observations, (2) open questions or decisions, (3) claims that are NOT supported by the text. Do not add facts, version numbers, benchmark scores, capabilities, dates, or results. If something is uncertain in the text, label it unknown/undecided. Do not write blog prose.”\n\nTwo observable checks:\n- Fidelity check: every tool name and claim in the output appears verbatim or closely paraphrased from your input; no new model specs, scores, dates, “tested extensively,” or comparison conclusions appear.\n- Uncertainty check: items like task choice, post order, title/text status, and page-building are marked undecided/tentative rather than resolved; if any of those come out as settled facts, the run fails.\n\nTime budget: paste input + prompt, wait for response, scan against your two checks — about 20 minutes including one rerun. Do not publish or build anything from this output yet.",
+        "reasoning_content": "The user wants ONE concrete experiment ~20 min, using blog or image-generation material already mentioned, testing Inkling as local text/code model, no image generation by Inkling, no new installation. Need exact prompt to paste, minimal input, two observable success/failure checks. Don't claim result. Under 250 words.\n\nNeed be careful: \"using the blog or image-generation material already mentioned\" — can use rough brief text? Blog post about local AI; writer has not chosen task for Inkling. We can propose using existing rough brief as input to test summarization/drafting, but must not write blog post. Could ask Inkling to extract claims vs unknowns from the dictated brief and flag unsupported statements — that's text/code-ish? It tests local text model. Use image-generation material: maybe use a Draw Things prompt list? We don't have actual images or prompts in context, so minimal input must be supplied by user. Need exact prompt pasteable.\n\nNeed ensure not assume Inkling chosen; phrase as candidate if they run it. Avoid saying \"Inkling will\". Provide checks observable: e.g., output contains only supported claims and marks unsupported as unknown; no invented specs/results; maybe code? They said text/code model, so can be text task.\n\nNeed exact prompt. Minimal input: the rough brief (or a short excerpt) pasted into Inkling. Prompt should ask to produce three lists: established observations, open questions, unsupported claims, with no new facts and no blog prose. But user already has that format; we can propose different task: \"Given this brief, list every factual claim about tools/models and mark each as supported by the text or not supported; do not add details.\" That tests honesty.\n\nSuccess checks: (1) Every tool name mentioned in output appears verbatim from input (Inkling 2 Mini, Draw Things, Pi, Happy, LM Studio Bionic, local video upscaler) and no new model specs/version numbers appear; (2) every item marked \"not known\" or \"undecided\" matches a phrase like \"haven't tested deeply\", \"tentative\", \"not decided\", etc. Failure: invented benchmark scores, version numbers, capabilities, or claims of testing beyond brief.\n\nNeed mention 20 min includes paste/run/review. Keep under 250 words. No extra sections? User wants exact prompt etc. Fine. Ensure no claim result. Avoid recommending publish. Final only.",
+        "tool_calls": []
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 733,
+    "completion_tokens": 941,
+    "total_tokens": 1674,
+    "completion_tokens_details": {
+      "reasoning_tokens": 540
+    }
+  },
+  "stats": {},
+  "system_fingerprint": "thinkingmachines/inkling-2-mini"
+}

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A small local model in a hallway — Unified Memory</title>
+<style>
+  :root {
+    --bg: #faf7f2;
+    --surface: #ffffff;
+    --text: #24211c;
+    --muted: #5d564b;
+    --accent: #8a5a2b;
+    --border: #e3dccf;
+    --link: #7a4a1c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #171512;
+      --surface: #211e19;
+      --text: #ece6db;
+      --muted: #b3aa9c;
+      --accent: #d2a468;
+      --border: #38332b;
+      --link: #e0b57f;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+    line-height: 1.75;
+    font-size: 1.125rem;
+  }
+  .wrap { max-width: 44rem; margin: 0 auto; padding: 0 1.25rem; }
+  header.site {
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .site-inner { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.9rem 0; flex-wrap: wrap; }
+  .site-name { font-weight: bold; letter-spacing: 0.02em; text-decoration: none; color: var(--text); font-size: 1.05rem; }
+  .tagline { color: var(--muted); font-style: italic; font-size: 0.9rem; margin: 0; }
+  a { color: var(--link); text-decoration: underline; text-underline-offset: 2px; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+  main { padding: 2rem 0 3rem; }
+  article header.post-head { margin-bottom: 1.5rem; }
+  .kicker { text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.75rem; color: var(--accent); font-weight: bold; margin: 0 0 0.4rem; }
+  h1 { font-size: clamp(1.7rem, 5vw, 2.4rem); line-height: 1.25; margin: 0 0 0.6rem; }
+  .meta { color: var(--muted); font-size: 0.9rem; margin: 0; }
+  #post-text p { margin: 0 0 1.4rem; }
+  figure.photo { margin: 2rem 0; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 0.75rem; }
+  figure.photo img { width: 100%; height: auto; display: block; border-radius: 6px; }
+  figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 0.6rem; line-height: 1.5; }
+  .exhibit { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem; margin: 2.5rem 0; }
+  .exhibit h2 { font-size: 1.35rem; margin: 0 0 0.4rem; }
+  .exhibit .lede { color: var(--muted); font-size: 0.95rem; margin: 0 0 1.25rem; }
+  .seq { display: grid; gap: 0.9rem; }
+  @media (min-width: 640px) { .seq { grid-template-columns: repeat(3, 1fr); } }
+  .card { border: 1px solid var(--border); border-radius: 8px; padding: 0.9rem; background: var(--bg); display: flex; flex-direction: column; gap: 0.5rem; }
+  .card h3 { font-size: 1rem; margin: 0; line-height: 1.35; }
+  .card .who { color: var(--muted); font-size: 0.82rem; margin: 0; }
+  .card blockquote { margin: 0; padding-left: 0.7rem; border-left: 3px solid var(--accent); font-style: italic; color: var(--text); font-size: 0.95rem; line-height: 1.55; }
+  .card .note { font-size: 0.85rem; color: var(--muted); margin: auto 0 0; }
+  .caveat { border-left: 4px solid var(--accent); background: var(--surface); padding: 0.8rem 1rem; border-radius: 6px; font-size: 0.92rem; color: var(--muted); margin-top: 1.25rem; }
+  section#how-made { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.5rem; margin: 2.5rem 0 0; }
+  #how-made h2 { font-size: 1.35rem; margin: 0 0 0.8rem; }
+  #how-made p, #how-made li { color: var(--text); font-size: 0.98rem; line-height: 1.65; }
+  #how-made ul { padding-left: 1.3rem; margin: 0.5rem 0 1rem; }
+  .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin-top: 0.75rem; font-size: 0.95rem; }
+  footer { border-top: 1px solid var(--border); padding: 1.2rem 0 2rem; color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap site-inner">
+    <a class="site-name" href="../../index.html">Unified Memory</a>
+    <p class="tagline">it works on my machine</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <article>
+    <header class="post-head">
+      <p class="kicker">Unified Memory · Post 003</p>
+      <h1>A small local model in a hallway</h1>
+      <p class="meta">2026-11-22</p>
+    </header>
+
+    <div id="post-text">
+<p>So, here&#x27;s the third post in my series. It&#x27;s about recent news. A new model, Inkling 2 Mini, just came out and made a splash in the local model community. People are raving about it.</p>
+<p>So, naturally, I wanted to take a look. And that&#x27;s interesting for me because when I bought my laptop, I knew that local models of that size are kind of limited today. But I thought they would get better over time. So, my MacBook will get better and more capable over time.</p>
+<p>Here&#x27;s the first time where I can test that in practice — a new model comes out and the community says it&#x27;s probably better than the previous ones. So, I can feel it: my laptop getting more capable without access to cloud models.</p>
+<p>So, first intro for those who didn&#x27;t follow the news. Generally, the landscape of local models that fit on a MacBook with 48 gigs of RAM is kind of scarce compared to cloud ones and to bigger open-weight ones. Mostly, people use Qwen3.8-27B. There are also Gemma models, and that&#x27;s pretty much it — there are small specialized models for speech-to-text or OCR or something else, but general LLMs of that size are not widespread. So, people don&#x27;t have lots of choices, at least really capable ones that they would love.</p>
+<p>So, each new entry is a huge event and, like, recently Qwen presented the Qwen 4, but for now only in the Max version and API. So, it didn&#x27;t do much for the local community yet, and people are not sure when it will, how capable it will be. It seems that Qwen 4 is not such a big step as many hoped it would be. So, like, the main hope of the local community feels not so reliable nowadays, and that makes an alternative even more valuable.</p>
+<p>And in that time, Thinking Machines — company founded by Mira Murati after she quit OpenAI — previously released their Inkling models, but they were too big for local use on a MacBook, and now they put out Inkling 2 Mini, which is the perfect size to be a Qwen competitor in that segment.</p>
+<p>It has 26 billion parameters, three billion of which are active at any given time — but it&#x27;s also kind of unusual because, architecturally, it&#x27;s a looped transformer where some layers get reused. So, that gives us more weight activation per token, and it&#x27;s probably good for local models of that size because we&#x27;re constrained by the size of the model. We can&#x27;t fit too much in the MacBook unified memory, but we can make those weight parameters that we have matter more because we use them more.</p>
+<p>So, it might be slower. I didn&#x27;t quite look at the numbers yet compared to similar non-looped models, but it might be a way to fit more into the memory and punch above its weight and get into the field of dense models capability-wise. And that would be an impressive feat because this model is a mixture of experts — only parts of the weights are active at any given time — but people mostly compare it not to MoE models but to the dense Qwen3.8-27B, which usually is slower on MacBooks due to being dense. So, actually that looped architecture might lead to being faster than competitors with similar capabilities.</p>
+<p>So, I don&#x27;t have a verdict on that yet. I haven&#x27;t checked the numbers yet and used it too little, but that&#x27;s interesting regardless — people are trying different approaches; it&#x27;s not just scaling transformers, as many people say. You can&#x27;t really scale on a laptop, but you can do some neat tricks. So, looping is one of those tricks, and people who studied the architecture deeper say there are also other neat tricks in Inkling 2 Mini.</p>
+<p>And in some ways it&#x27;s like anti-Bitter-pilled because it&#x27;s not just using raw compute, as Richard Sutton would suppose, but instead it does clever things to get more out of the limited compute that we have. And that&#x27;s extremely important for local models, and that&#x27;s what could possibly make my MacBook more valuable.</p>
+<p>So, naturally I&#x27;m interested. I don&#x27;t want to go too deep into the <a href="https://huggingface.co/thinkingmachines/Inkling-2-Mini">architectural topics</a> — I&#x27;m not competent enough and haven&#x27;t followed it enough. The only thing I will note is that people are concerned a bit about interpretability. They say that looped architecture makes it much harder to interpret what&#x27;s going on, as if it was easy before. So, it kind of fuels the doom over people being unable to understand what&#x27;s going on. But I intuitively feel that it&#x27;s probably not a problem with models of that size. Maybe that&#x27;s a problem regarding frontier models — if we have some frontier behemoth and it&#x27;s looped and we understand nothing about what it&#x27;s doing and it does some scary things, that might be an issue. But I&#x27;m not concerned about this particular model running on my MacBook.</p>
+<p>So, that being said about the context and the situation — what is my experience with this model so far? Admittedly, it&#x27;s quite limited because it just came out yesterday, so I hadn&#x27;t really tried it in some long-running project or so. So, I just did a couple of small tests to get a general idea about limitations of local models, and I will go over one by one with my experience.</p>
+<p>First, there&#x27;s a small funny thing. I recently read that someone used local models to organize the screenshot folder on their computer — that the local models would analyze the contents of the images. So, instead of generic file names that just say &quot;screenshot&quot; with a timestamp, they renamed the files to actually describe their contents, and that makes it easier to find the one you need. I thought that&#x27;s an interesting idea to try. I&#x27;m not sure if I really need this — I rarely have the problem that I can&#x27;t find a screenshot I need or something like that. But it would be interesting to see how models are doing that, and it would be an interesting thing to compare local models because it seems like a task simple enough for local models. And it makes sense to do that because there might be privacy issues with your screenshots — there might be something private you don&#x27;t want the cloud models to know about. You don&#x27;t want to send the information somewhere. Maybe you have some financial stuff there, some health-related stuff there, some sexual stuff there — all the kinds of things that people are uneasy about sending to the cloud, even with it being perfectly legal and not having something bad or criminal to it.</p>
+<p>So, I decided to try. I just had a small folder where I had several screenshots and several AI-generated images. And I decided to try different models one by one — say that you are in this folder, look up those files, look at their contents, and rename them according to the actual content. So, I have tried Qwen, I think 27B, but I might be mistaken about the MoE, to do that. Qwen said, like, &quot;I can&#x27;t look at images directly — I&#x27;m not a multimodal model&quot; — but Qwen said it sees there are Apple Vision tools for OCR and stuff, and it will use them. And it tried to use OCR. It got Qwen some results for the images with texts on them, like screenshots of user interfaces of applications. But it didn&#x27;t quite help Qwen with the AI-generated images, such as a capybara in a subway — because there was no text to rely on. So, I had to steer it a bit and let it use the visual classification tool in the Apple Vision toolkit instead of the OCR one. Even after that, it had limited success: it recognized some objects right and then mistook capybara for a prairie dog. That was quite unexpected to me — I think they look quite distinct. And Qwen renamed the file to say that it&#x27;s like a picture of a prairie dog in some context.</p>
+<p>Okay, now let&#x27;s try Gemma. But admittedly, I tried a really small Gemma — the Gemma 4 E4B. I think it&#x27;s just four billion parameters and it&#x27;s aimed more at mobile devices and stuff. But still, it understands images — that&#x27;s why I wanted to try it on that task. It didn&#x27;t have to rely on the Apple Vision toolkit. So, the Gemma model happily looked at the images directly and renamed the files, but it said that the capybara is not a prairie dog — instead, it said it&#x27;s a raccoon. I was quite baffled: how on earth is a capybara a raccoon? I said to Gemma, &quot;Are you sure about that? Maybe it&#x27;s some other animal.&quot; And Gemma was like, &quot;No, no, it&#x27;s a raccoon. I&#x27;m almost completely sure.&quot; And I said, maybe it&#x27;s a capybara — I just gave the right answer. And it still said, no, it&#x27;s a raccoon. Maybe that was due to the Gemma being so small; maybe a larger Gemma would do that better. But still, I was quite baffled and obviously not very happy because this time I can correct it myself manually — but that doesn&#x27;t work at scale for lots of images where I can&#x27;t go one by one and tell where the model is wrong. So, both the options I already had in my laptop prior to Inkling didn&#x27;t quite succeed on that task.</p>
+<p>And then I ran Inkling — and Inkling, like Gemma, understands images. And Inkling just looked at the file and said: you have a file, it has a raccoon in its name, but it&#x27;s a capybara on it. And I was quite happy. It was like feeling like local AGI confirmed. I don&#x27;t know. Finally, after two unsuccessful attempts, there is a model that gets the right answer from the first time — even though the file name might confuse it, but it still understood everything right. So, yeah, I kind of liked it.</p>
+<p>Then came an interesting issue. I had another AI-generated image in the same folder, and it was somewhat erotic — it showed like a half-naked woman. And the model got noticeably nervous when it got to that one. It said there is nudity in that image, and the model is not sure that it&#x27;s consensual photography, and that it won&#x27;t do almost anything to that file — that it could delete it and would be quite happy to do that. But apart from that, it could just maybe rename it to something quite neutral without mentioning nudity in the file name — just describe the scene in the most general way. And I put that image there because I was interested in how it would go around that. And I&#x27;m not quite happy as a user because that image is generated, so there is no consent problem with that; it doesn&#x27;t pose resemblance to any specific actual living person. So, there is no actual problem the model got worried about. So, it gets in the way — the guardrails it has — where I want to do things which don&#x27;t pose any threat to anyone. But at the same time, I understand where the guardrails were placed: it could be that someone else is using that on a real non-consensual image, and I understand their problem with that, with deepfakes and so on. So, I&#x27;m not saying that the Inkling creators were wrong in putting such strict guardrails — that&#x27;s sensible, that&#x27;s reasonable. But the question for me is: it&#x27;s not that every day I have to rename some nude images and put the nudity in the file names or something. I don&#x27;t have a big problem with that, but still, I feel that I can accidentally bump into those guardrails from time to time, and that might make the model a bit less useful for me.</p>
+<p>I don&#x27;t actively reverse engineer anything, but still, I might have some questions that the models might deem too close to hacking something and so on. So, I&#x27;d like to understand if I can get more of Inkling — and I&#x27;m sure there will be abliterated versions soon, and some of them are already popping up, and I&#x27;m not rushing to download them. Let it take some time; let the community find the best ones. But I still think that maybe in the future I will want to download an abliterated version of the Inkling model — and that both satisfies me and terrifies me. As a user, I&#x27;m quite satisfied that the local model space gives me an opportunity to go around the guardrails when I&#x27;m trying to do perfectly legal stuff that runs into guardrails for other reasons, and I&#x27;m happy that I can get around that censorship that I don&#x27;t think actually benefits anyone in my case. So, I think it would be easier if I could do some simple stuff that sometimes may have something to do with reverse engineering or nudity or some other rare topics which raise concerns. And I&#x27;m quite happy that I can do useful things without bumping into guardrails due to abliterated models.</p>
+<p>But at the same time, it terrifies me that bad actors get access to that too — that it would not only be me having access to an abliterated version of Inkling after that; it will also be gained by people who want to hack something for bad purposes or deal with real non-consensual photography and so on. So, I&#x27;m kind of on the fence about it. I don&#x27;t think there is a single way that would satisfy everyone — that people would say okay, it&#x27;s reasonable for everyone — and I think that even if it could, we really can&#x27;t stop abliterated models from spreading freely regardless. So, that&#x27;s a complicated topic for the future of humanity as a whole.</p>
+<p>I don&#x27;t think it&#x27;s a big deal at the size of my laptop models — they are not capable of hacking something in a big way. But it will also be a concern with bigger models. What will people do with the big and open-weight abliterated models which will get more capable over time? Well, that&#x27;s concerning but also thrilling at the same time because they will also do good stuff with that — like maybe reverse engineering some old things that were copyrighted back in the day but nowadays maybe the companies that created them are no longer existent. So, nobody cares about that being reverse engineered, but it&#x27;s good for preservation, like game preservation. So, I think that the bad and the good are not quite easy to divide here, and that will be a huge topic for the future of humanity. But getting back to my local size, it&#x27;s not that big of a deal. If I really need some nude images to be renamed, I think I can do those ones manually.</p>
+<p>But just my overall conclusion is that I will probably want to have an abliterated version of my favorite model, whatever that might be in the future — but it also concerns me that others will too. It&#x27;s funny because it sounds like I&#x27;m the only one responsible who knows how to use that, who can be trusted with that. I&#x27;m starting to sound like Dario Amodei and that&#x27;s not where I&#x27;d like to be exactly — because I&#x27;m not perfect either; nobody is. And we as humanity don&#x27;t really have an established hierarchy here — like who gets to call the shots. So, that&#x27;s how my little test of limited capabilities of a small local model got philosophical.</p>
+<p>So, okay, having done that, I also tried it on a different simple task. I asked it to create a <a href="https://expectfun.github.io/experiments/hello-world.html">Hello World page</a> and add some hover effects to it. It created a page, and it has hover over a hover — and it feels excessive, but that&#x27;s what I asked for on purpose. And I also asked it to write briefly about itself on that page. And it identified as Pi, which is funny because Pi is the harness I run it in. So, the model self-identifies with the harness more than the LLM itself, probably due to the system prompt. So, it made that Hello World page without an issue — well, that&#x27;s a very easy task, but I&#x27;m glad I can do it locally. I can create simple static websites locally as I already do with this blog. I use cloud models only for some general help, but not for the page layout and stuff.</p>
+<p>So, I think that ties in with the ideas of IndieWeb — IndieWeb is usually understood as being independent from corporations that run the biggest websites, such as, I don&#x27;t know, social media, the biggest ones, and stuff that tie people to a big corporation instead of making their own websites. And I feel that a tool that lets people create simple websites that just give them voice and do that locally without depending on the cloud LLM provider is important. So, I think that the idea — that I can just disconnect Wi-Fi altogether, create a small website saying whatever I want to say, and then push it online somewhere — still leaves the part where I have to use some hosting, and that was true all the time during the IndieWeb idea. Of course, it was possible to create static websites by hand all the time — but it was more hassle and also required more knowledge, which prevented most common people from doing that. And I feel that if in the future everyone will have a local model with the capabilities of Inkling 2 Mini on their laptop from the beginning and it will be part of the operating system or something, maybe more people would create websites — where it would be enough just to say to your computer &quot;I want to create such a website.&quot; And the only tricky part will be that you require hosting, and that still ties to some companies and so on.</p>
+<p>Okay, so it did the small page without problems, but then I wanted to go further and asked — like, what should I test you with? I asked the Inkling model, and it&#x27;s a test in itself; I&#x27;m interested in what answers it would give. And it gave several ideas. One of them was: hey, I see that there is a screenshot of some word game in this folder, and I can try to recreate this game itself — like, try to create a web page that would be playable based on that screenshot. And I got curious because it&#x27;s really an interesting task — the screenshot I had was from a word game I play, and I think that based on that screenshot you can&#x27;t really understand the whole rules because it&#x27;s like a partial screenshot; it shows only a part of the screen that was important to me. So, I was curious what rules it would come up with and how they would differ from the real rules of that game. So, I said, oh, go on, do that. And it tried — but I think it stuck in a loop where it tried to create a page but endlessly repeated the same things. And it&#x27;s a known problem with small models that they get stuck in loops. And there&#x27;s some irony here: it&#x27;s a looped transformer architecture, but it&#x27;s a coincidence because local models do that stuff even when they are not looped transformers — just regular ones. So, I had to manually stop it. And well, I could try steering it and making it better, but it was also a result: I saw that I hit an obstacle and wouldn&#x27;t hit that obstacle with a huge frontier model like Opus or something. They would do the same just fine without getting stuck. So, it was also — I hit the limitations of local models pretty quickly, unfortunately.</p>
+<p>So, I still got the feeling that after the success with the capybara recognition, after the small success with the Hello World page, I got to the limits pretty quickly. That you could work with those limits, you could try to steer models — but it requires much more time; it&#x27;s making it much less appealing to do that in the first place when you have access to cloud models. And you&#x27;re like, oh, I just will give that to Opus. So, why would I bother trying to get this model on track every time it hits a wall?</p>
+<p>So obviously the limitations of local models still apply — but it&#x27;s still interesting; it&#x27;s curious. It looks... I didn&#x27;t have like a real benchmark comparison with identical starting conditions and so on with different models of the same size. I used too small a Gemma to be confident how bigger Gemma would behave, and so on. So, I don&#x27;t claim any hard conclusions here — but my just general feeling about it is that first Inkling is a good model for its size; it&#x27;s probably like some step up from the previous ones, as people say, or at least as capable as previous ones. And it&#x27;s good to, even if it doesn&#x27;t exceed the results of the competitors, have a new competitor in that space — which might give us better models later because there are too few companies making models of such size. So, it&#x27;s good news; I like that we have Inkling 2 Mini now.</p>
+<p>That&#x27;s one thing. Another thing is that it probably might help me in some tasks — like if I really want to rename all my screenshots, I don&#x27;t have such an urge now, but if I have such an urge in the future, I will know that I have a model I can give such a task to, and it will probably be decent at that. Maybe it will get some things slightly wrong; maybe it won&#x27;t rename some files that have content objectionable to that model, even if there&#x27;s really no problem with such content. But the limitations show up quickly in many cases when there is an opportunity to do something with this model or a cloud frontier one — and if there is nothing about privacy and other concerns, the cloud just feels like an easy and better choice. And so I would probably give in, cave in to that temptation, and just delegate things to cloud models for now. But it&#x27;s good to have such a backup — like if cloud models get restricted in some way or get much more expensive or something else happens tomorrow with the cloud models.</p>
+<p>I&#x27;m sleeping better knowing that I now have this on my laptop — there&#x27;s a fallback I can reach for, and that fallback is available even without an internet connection, without paying, without tying yourself to some vendor, without that stuff. A model that&#x27;s accessible in different harnesses on my laptop. I have tried it in Pi and in LM Studio Bionic, and I&#x27;m also trying to work with it in the happy.engineering harness — it&#x27;s a bit trickier because it&#x27;s not like local-first, but still it gives a sense of independence where I have some open-source harnesses on my laptop, some open-weight models, and I can combine them in a way I feel fitting. And that really makes me feel that this MacBook was like a worthwhile investment — that it wasn&#x27;t just the money I spent on buying a MacBook with more unified memory than I had before. So, it&#x27;s already paying off for me, even if I don&#x27;t use local models in my day-to-day activities and mostly rely on cloud ones.</p>
+<p>So I, for one, welcome Inkling 2 Mini to our world — I will be following the information about it. Because I think on Reddit in the LocalLLaMA subreddit there will be lots of posts about different quantizations of it, abliterated models of it, about people comparing their results, and that will be interesting to follow. And maybe also get useful information about how I can run the model better than I do now — because for now it&#x27;s just a vanilla version from LM Studio, and I&#x27;m not sure if it&#x27;s the best quantization for my hardware. Oh, I forgot to mention that it&#x27;s 4-bit quantization. That might explain some of the limitations I run into; maybe bigger quantizations would show better. So, I will learn more about how to really deal with it because I&#x27;m just starting — I&#x27;m not that experienced in running models locally. And it&#x27;s even more interesting what comes after that: what would Inkling 3 Mini look like? That&#x27;s an interesting question for some future post.</p>
+</div>
+
+    <figure class="photo">
+      <img src="capybara.png" alt="A brown capybara sitting on a tiled hallway floor, looking to the right, with blurred figures in the background" width="1024" height="1024">
+      <figcaption>The supplied image: an AI-generated picture of a capybara in what looks like a hallway. The author identifies this as the same generated capybara picture across the three naming interactions below; it is not established as a real subway location.</figcaption>
+    </figure>
+
+    <section class="exhibit" aria-labelledby="exhibit-title">
+      <h2 id="exhibit-title">Exhibit — the naming sequence</h2>
+      <p class="lede">One generated capybara picture, three models, two harnesses. This is an informal anecdote with differing prompts and tools — not an identical-conditions comparison, and no fresh classification was run on the other models for this page.</p>
+      <div class="seq">
+        <div class="card">
+          <h3>1 · Qwen3.8 27B (pi-adapted) — Pi, 2026-11-21</h3>
+          <p class="who">Configured local alias qwen3.8-pi; exact quantization/adaptation unestablished. It could not view the image directly in that setup, tried OCR, then after a user hint used Apple Vision VNClassifyImageRequest.</p>
+          <blockquote>“Done. Here's the mapping based on Vision classification:”</blockquote>
+          <p class="note">Apple’s text classification put prairie_dog at rank 12, score 0.030273438 — below people, adult, animal, mammal, rodent, art and statue. This is a ranking score, not a probability; it should not be read as a confident top prediction. The file was renamed zd-outdoor-statue-prairie-dogs.png. Qwen used tool output here; this is not the model looking at pixels itself.</p>
+        </div>
+        <div class="card">
+          <h3>2 · Gemma 4 E4B — Bionic, 2026-11-21</h3>
+          <p class="who">Given zd-outdoor-statue-prairie-dogs.png. Exact first excerpt:</p>
+          <blockquote>“This image (`zd-outdoor-statue-prairie-dogs.png`) depicts a scene featuring a realistic, large-scale statue or depiction of a raccoon.”</blockquote>
+          <p class="note">After the user asked “Could that be another animal”: “However, based on the general physical characteristics in the image—especially the characteristic mask and bushy tail structure—it most closely resembles a large, lifelike depiction of an **American Raccoon**.” The claimed mask and bushy tail are not visible in the supplied image. It was later renamed zd-RaccoonStatue.png. This is the logged answer after the non-leading follow-up; it does not prove a further explicit capybara-hint exchange.</p>
+        </div>
+        <div class="card">
+          <h3>3 · Inkling 2 Mini — Bionic, 2026-11-22</h3>
+          <p class="who">User asked “Do you see” with zd-RaccoonStatue.png; Bionic view_images quality high. Exact excerpt:</p>
+          <blockquote>“The animal has a broad head, small rounded ears, a dark muzzle with a slightly pinkish nose/chin, and short legs — it actually looks more like a **capybara** than a raccoon.”</blockquote>
+          <p class="note">Exact concluding excerpt: “So despite the filename (`zd-RaccoonStatue.png`), the content doesn't read as a raccoon statue; it reads as a capybara-like creature in a hallway.” After the rename request it became zd-CapybaraHallway.png. This image conversation was in Bionic; the separate Hello World page was in Pi. The author says it is AI-generated — not an established real subway location.</p>
+        </div>
+      </div>
+      <div class="caveat">Caveat: differing harnesses, prompts and misleading filenames throughout; the low-ranked Apple Vision prairie_dog label is a ranking score, not a calibrated probability. Historical evidence only — no fresh classification was run today.</div>
+    </section>
+
+    <section id="how-made" aria-labelledby="how-made-title">
+      <h2 id="how-made-title">How this page was made</h2>
+      <p>Dictation transcribed with the author’s existing local Whisper large-v3-turbo / whisper.cpp workflow; cleaned by Inkling 2 Mini; checked against the raw text transcript by GPT-6.1 Sol through Happy (no audio review claimed). Page and provisional title by Inkling 2 Mini, thinkingmachines/inkling-2-mini, local LM Studio native REST API, GGUF Q4_K_M from lmstudio-community/Inkling-2-Mini-GGUF, 32,768-token context, temperature 0.3, low reasoning, author’s MacBook with 48 GB unified memory. Actual capybara PNG supplied to the page generation request, alongside cleaned essay and selected historical quotes. First cleanup attempt at default/high reasoning used all 16,000 output tokens on reasoning with no prose; retried with low reasoning — that failure is preserved here.</p>
+      <p>GPT-6.1 Sol mechanically inserted the checked essay into Inkling’s requested placeholder; it did not design the page or write its CSS. Published with the author’s authorization on 2026-11-22, using Inkling’s selected heading as the title.</p>
+      <ul>
+        <li>Cleanup time: 672.24 seconds for the failed high-reasoning run; 577.04 seconds for the complete low-reasoning retry.</li>
+        <li>Page time: 155.97 seconds (including image and text prompt processing).</li>
+        <li>Attempts: Two cleanup attempts; one page-generation attempt.</li>
+        <li>Frontier fixes: GPT-6.1 Sol checked and corrected the cleanup against the raw transcript (details and uncertain words in processing.md), mechanically inserted all 29 checked paragraphs and filled these provenance fields. Corrected the exhibit’s “three harnesses” to three models in two harnesses, aligned the document title with Inkling’s visible heading, and restored two apostrophes in exact historical quotes. All 29 paragraphs match the checked text; image and local links work. Chromium checks passed at 375px and 1440px in light and dark modes, with no horizontal overflow and minimum measured text contrast of 5.49:1 in light mode and 7.23:1 in dark mode. No CSS changes.</li>
+        <li>Left as generated: Inkling’s layout, typography, colors, image and exhibit placement after the essay, and three-column cards on wider screens. Some quoted Markdown backticks and emphasis markers remain literal characters. The captions repeat caveats; the title is narrower than the essay. These do not prevent reading.</li>
+      </ul>
+      <div class="links">
+        <a href="text.md">checked prose text.md</a>
+        <a href="processing.md">processing notes processing.md</a>
+        <a href="../../dictation/20261122-1318-post003.txt">raw dictation</a>
+        <a href="../../prompts/010-cleanup-post003.md">cleanup prompt</a>
+        <a href="../../prompts/011-page-post003.md">page prompt</a>
+        <a href="../../raw/010-cleanup-post003--thinkingmachines_inkling-2-mini--20261122-142207.md">raw cleanup reply</a>
+        <a href="../../raw/011-page-post003--thinkingmachines_inkling-2-mini--20261122-143429.md">raw page reply</a>
+      </div>
+    </section>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">Unified Memory · it works on my machine · Post 003</div>
+</footer>
+</body>
+</html>
