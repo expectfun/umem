@@ -1,0 +1,16 @@
+{
+  "model_instance_id": "qwen/qwen3.8-27b",
+  "output": [
+    {
+      "type": "message",
+      "content": "{\n  \"css\": \".workflow-example{margin:2.5rem 0;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--surface);overflow:hidden}.workflow-example img{display:block;width:100%;height:auto}.workflow-example figcaption{padding:1rem 1.25rem;font-size:0.875rem;line-height:1.6;color:var(--ink-soft)}.workflow-example figcaption a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}.workflow-example figcaption a:hover{color:var(--ink)}\",\n  \"html\": \"<figure class=\\\"workflow-example\\\" id=\\\"workflow-example\\\"><a href=\\\"comfyui-workflow.png\\\" target=\\\"_blank\\\" rel=\\\"noopener\\\"><img src=\\\"comfyui-workflow.png\\\" alt=\\\"ComfyUI interface showing a node-based workflow graph with a preview of a capybara sculpture on the right and a settings panel on the left\\\" width=\\\"3680\\\" height=\\\"2394\\\" loading=\\\"lazy\\\"></a><figcaption>An illustrative ComfyUI workflow graph showing the model, LoRA, prompt, sampler, and decoding stages, with a separate pyramid preview panel. <a href=\\\"comfyui-workflow.png\\\" target=\\\"_blank\\\" rel=\\\"noopener\\\">Open full-size view</a></figcaption></figure>\"\n}"
+    }
+  ],
+  "stats": {
+    "input_tokens": 584,
+    "total_output_tokens": 298,
+    "reasoning_output_tokens": 0,
+    "tokens_per_second": 17.56949795193857,
+    "time_to_first_token_seconds": 10.737
+  }
+}

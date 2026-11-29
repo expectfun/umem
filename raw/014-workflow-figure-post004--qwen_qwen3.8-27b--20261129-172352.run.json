@@ -1,0 +1,12 @@
+{
+  "seconds": 28.7,
+  "output": "raw/014-workflow-figure-post004--qwen_qwen3.8-27b--20261129-172352.md",
+  "stats": {
+    "input_tokens": 584,
+    "total_output_tokens": 298,
+    "reasoning_output_tokens": 0,
+    "tokens_per_second": 17.56949795193857,
+    "time_to_first_token_seconds": 10.737
+  },
+  "has_message": true
+}

@@ -1,0 +1,12 @@
+{
+  "seconds": 601.96,
+  "output": "raw/012-cleanup-post004--qwen_qwen3.8-27b--20261129-170032.md",
+  "stats": {
+    "input_tokens": 8438,
+    "total_output_tokens": 8147,
+    "reasoning_output_tokens": 0,
+    "tokens_per_second": 13.963524362520356,
+    "time_to_first_token_seconds": 18.21
+  },
+  "has_message": true
+}

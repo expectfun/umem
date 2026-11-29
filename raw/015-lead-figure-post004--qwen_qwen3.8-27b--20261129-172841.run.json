@@ -1,0 +1,12 @@
+{
+  "seconds": 18.58,
+  "output": "raw/015-lead-figure-post004--qwen_qwen3.8-27b--20261129-172841.md",
+  "stats": {
+    "input_tokens": 355,
+    "total_output_tokens": 175,
+    "reasoning_output_tokens": 0,
+    "tokens_per_second": 17.47621850865366,
+    "time_to_first_token_seconds": 7.912
+  },
+  "has_message": true
+}

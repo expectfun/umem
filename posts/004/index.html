@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Local Image Generation on a MacBook — Unified Memory</title>
+  <meta name="description" content="Installment 004 of Unified Memory: running open image-generation models on a 48 GB MacBook, and what the local stack can and cannot do.">
+  <style>
+    :root {
+      --bg: #f6f3ec;
+      --surface: #fffdf8;
+      --ink: #24201a;
+      --ink-soft: #5a5348;
+      --ink-faint: #71695e;
+      --on-accent: #ffffff;
+      --accent: #8a5a2b;
+      --accent-soft: #b07d4a;
+      --line: #e2dccd;
+      --line-strong: #cfc6b2;
+      --code-bg: #efe9db;
+      --code-ink: #6b4a26;
+      --focus: #1f6feb;
+      --placeholder-bg: #efe7d6;
+      --placeholder-ink: #6b5a3e;
+      --placeholder-line: #d8c9a8;
+      --shadow: 0 1px 2px rgba(36,32,26,.05), 0 8px 24px rgba(36,32,26,.06);
+      --radius: 14px;
+      --measure: 42rem;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #16130e;
+        --surface: #1e1a13;
+        --ink: #ece4d4;
+        --ink-soft: #b3a892;
+        --ink-faint: #8c8271;
+        --on-accent: #16130e;
+        --accent: #d9a066;
+        --accent-soft: #c08a52;
+        --line: #2e281d;
+        --line-strong: #3d3526;
+        --code-bg: #262016;
+        --code-ink: #e0b07a;
+        --focus: #6cb6ff;
+        --placeholder-bg: #241e14;
+        --placeholder-ink: #c9b892;
+        --placeholder-line: #4a3f2b;
+        --shadow: 0 1px 2px rgba(0,0,0,.35), 0 10px 30px rgba(0,0,0,.45);
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+      font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+      line-height: 1.75;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+    a:hover { color: var(--accent-soft); }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--accent);
+      color: var(--on-accent);
+      padding: 0.6rem 1rem;
+      border-radius: 0 0 8px 0;
+      z-index: 100;
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-size: 0.9rem;
+    }
+    .skip-link:focus { left: 0; }
+
+    .site-header {
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+    }
+    .site-header .inner {
+      max-width: 62rem;
+      margin: 0 auto;
+      padding: 1rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.35rem 1rem;
+    }
+    .site-name {
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      font-size: 1.05rem;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .site-name:hover { color: var(--accent); }
+    .tagline {
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-size: 0.85rem;
+      color: var(--ink-faint);
+      font-style: italic;
+    }
+    .site-nav {
+      margin-left: auto;
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-size: 0.85rem;
+    }
+    .site-nav a { color: var(--ink-soft); }
+    .site-nav a:hover { color: var(--accent); }
+
+    main {
+      flex: 1 0 auto;
+      width: 100%;
+      max-width: 62rem;
+      margin: 0 auto;
+      padding: clamp(1.25rem, 4vw, 2.5rem) clamp(1rem, 5vw, 2rem) 3rem;
+    }
+
+    article {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: clamp(1.25rem, 4vw, 2.5rem);
+    }
+
+    .post-header {
+      max-width: var(--measure);
+      margin: 0 auto 1.5rem;
+    }
+    .kicker {
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 0.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .draft-badge {
+      background: var(--accent);
+      color: var(--on-accent);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    h1 {
+      font-size: clamp(1.7rem, 1.1rem + 2.6vw, 2.6rem);
+      line-height: 1.15;
+      margin: 0 0 0.75rem;
+      letter-spacing: -0.01em;
+    }
+    .provisional {
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-size: 0.8rem;
+      color: var(--ink-faint);
+      font-style: italic;
+    }
+    .meta {
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+      margin: 1rem 0 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 1rem;
+    }
+    .meta time { color: var(--ink); }
+
+    figure#lead-example {
+      max-width: var(--measure);
+      margin: 1.5rem auto 2rem;
+      padding: 0;
+    }
+    figure#lead-example img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+    }
+    figure#lead-example figcaption {
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-size: 0.82rem;
+      color: var(--ink-faint);
+      margin-top: 0.6rem;
+      line-height: 1.5;
+    }
+
+    .image-placeholder {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: var(--placeholder-bg);
+      border: 2px dashed var(--placeholder-line);
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--placeholder-ink);
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+    .image-placeholder .ph-glyph {
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+      opacity: 0.7;
+    }
+    .image-placeholder strong { display: block; margin-bottom: 0.35rem; }
+
+    #post-text {
+      max-width: var(--measure);
+      margin: 0 auto;
+    }
+    #post-text p {
+      margin: 0 0 1.25rem;
+    }
+    #post-text p:last-child { margin-bottom: 0; }
+    #post-text a { color: var(--accent); }
+
+    section#how-made {
+      max-width: var(--measure);
+      margin: 2.5rem auto 0;
+      padding-top: 1.75rem;
+      border-top: 1px solid var(--line);
+    }
+    section#how-made h2 {
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.02em;
+      margin: 0 0 0.75rem;
+    }
+    section#how-made p {
+      font-size: 0.95rem;
+      color: var(--ink-soft);
+      margin: 0 0 1rem;
+    }
+    section#how-made ul {
+      margin: 0 0 1rem;
+      padding-left: 1.1rem;
+      font-size: 0.92rem;
+      color: var(--ink-soft);
+    }
+    section#how-made li { margin-bottom: 0.4rem; }
+    section#how-made code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.85em;
+      background: var(--code-bg);
+      color: var(--code-ink);
+      padding: 0.1em 0.35em;
+      border-radius: 5px;
+    }
+    section#how-made a { color: var(--accent); }
+    .provenance-note {
+      font-size: 0.85rem;
+      color: var(--ink-faint);
+      font-style: italic;
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--line);
+      background: var(--surface);
+    }
+    .site-footer .inner {
+      max-width: 62rem;
+      margin: 0 auto;
+      padding: 1.25rem;
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-size: 0.82rem;
+      color: var(--ink-faint);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 1rem;
+      align-items: baseline;
+    }
+    .site-footer a { color: var(--ink-soft); }
+    .site-footer a:hover { color: var(--accent); }
+    .site-footer .draft-tag { color: var(--accent); }
+
+    @media (max-width: 480px) {
+      .site-nav { margin-left: 0; width: 100%; }
+      article { padding: 1.1rem; }
+    }
+  .workflow-example{margin:2.5rem 0;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--surface);overflow:hidden}.workflow-example img{display:block;width:100%;height:auto}.workflow-example figcaption{padding:1rem 1.25rem;font-size:0.875rem;line-height:1.6;color:var(--ink-soft)}.workflow-example figcaption a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}.workflow-example figcaption a:hover{color:var(--ink)}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#post-text">Skip to the essay</a>
+
+  <header class="site-header">
+    <div class="inner">
+      <a class="site-name" href="../../index.html">Unified Memory</a>
+      <span class="tagline">it works on my machine</span>
+      <nav class="site-nav" aria-label="Site">
+        <a href="../../index.html">Home</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article>
+      <header class="post-header">
+        <p class="kicker">
+          <span class="draft-badge">Local image generation</span>
+          <span>Installment 004</span>
+        </p>
+        <h1>Local Image Generation on a MacBook</h1>
+        <p class="meta">
+          <span>Published <time datetime="2026-11-29">2026-11-29</time></span>
+        </p>
+      </header>
+
+      <figure id="lead-example">
+        <a class="full-size-link" href="draw-things-capybara.png"><img src="draw-things-capybara.png" width="3680" height="2394" alt="Draw Things interface showing a translucent capybara sculpture with violet, green, and amber mineral banding" loading="eager"></a>
+<figcaption>A translucent capybara sculpture rendered in Draw Things, featuring flowing bands of deep violet, sea green, and honey amber stone. The displayed settings show MOSS Image SFT selected with LoRA disabled, an image size of 1152x768, 30 steps, and a Text Guidance of 3.0. <a href="draw-things-capybara.png">Inspect the full-size screenshot</a> to review the interface and settings.</figcaption>
+      </figure>
+
+      <div id="post-text">
+
+<p>So the fourth post is about local image generation, and as usual, let&#x27;s start with the general overview before moving to my own experience and conclusions.</p>
+<p>Image generation some years ago was like this weird thing that produced surreal, dreamlike images full of dogs. It had no practical applications, but it was fascinating for many to look at. And then it got much more real in 2022 with projects such as Stable Diffusion and Midjourney. Back then, the local option became well-known, with Stable Diffusion being open source and consuming resources in such quantities that it could be run on consumer hardware. It didn&#x27;t produce photorealistic images; there were a lot of funny glitches and sloppy images, and so on. There were a lot of jokes at first. But it showed that image generation might be useful, and then things got more capable but also moved mostly to the cloud.</p>
+<p>So when people experimented in the end of 2022, they often could do it on their own computers if these computers were capable enough for Stable Diffusion. But later, when Nano Banana came out in 2025, it was a blast. First, in addition to image generation, it was very capable in image editing, so people could send their own images and ask to modify them in some way—to place, like, their own face into some fantastic situation, and so on. The old models couldn&#x27;t do that, and that was useful for a lot of people. Models such as Nano Banana seemed much more clever in understanding the intent of the person who prompted it.</p>
+<p>With the old models, you could get results by specifying objects, and the more literal the prompt was, the better the result could be in following that prompt. Because the models could understand objects, colors, and things like that, but it was hard for them to grasp some more abstract concepts and relations between things that people intuitively understand. Describing a social situation between humans usually leads to a shared understanding of what emotions people can feel in such a situation, about what is funny about a situation, and what subtle details can be fitting, and so on. That was too nuanced for the old image models, but with newer ones like Nano Banana, they got a hold of it.</p>
+<p>As far as I understand, mostly the success comes from them placing an LLM in front of the image generation models. So when a user prompts some modern cloud image generation model, their prompt actually goes through an LLM first, and the LLM understands how to guide an image model to show it in the best possible way. So the LLM is the part in charge of understanding some implicit things and translating them into a more direct prompt for the image generation model. That then generates the result, and that&#x27;s returned to the user. The user just sees the prompt and the result and doesn&#x27;t see the translation process from their prompt into the prompt for image generation models done by the LLM. I&#x27;m not sure I understand that totally correctly because big companies with the cloud models, such as Google and OpenAI, don&#x27;t really show all their secrets. So part of it is me guessing, but I think that&#x27;s true in general, and we won&#x27;t get into nuances.</p>
+<p>That leads us to the current state of local image generation, because it was talked about in 2022 and then it was mostly forgotten by the general public since then, because models like Nano Banana and ChatGPT Images are so powerful and they are free for limited personal use. Like several images a day, and that&#x27;s enough for a regular user, so most casual users, I think, feel that they have this ultimate tool at their disposal for free and they don&#x27;t need anything else. So why would they even turn to local models, which require capable hardware and might not be so capable, and so on? So local image generation became a niche, I think.</p>
+<p>And some people generate it for different reasons. Some of them are local model fans that want to do locally as much as they can. Some of them have business applications where the personal limits in Nano Banana won&#x27;t be sufficient, and using Nano Banana via API might get pricey, and they might get images at a lower cost. Some of them are unhappy with the limitations of the cloud models, and probably their most common case is adult, not safe for work content, because popular cloud models like Nano Banana will refuse to generate such images. And there&#x27;s quite a lot of people in the world who want to generate such images. So they turn to local models run on their own hardware. Or maybe in the cloud, like with Civitai cloud or ComfyUI cloud. So it&#x27;s run on some cloud hardware, but it&#x27;s still open models that are run there.</p>
+<p>And now when I got a laptop capable enough, I decided to dip my toes into it and see what I can do with local image generation models. And where it might be helpful for me, and where I will still use Nano Banana or something like that. And what are the capabilities and limitations and nuances, and so on. So that&#x27;s generally how things stand.</p>
+<p>And now what I personally have seen trying to understand how it works. I only played with it for a couple of weeks from time to time, so I only scratched the surface, but I think that I probably won&#x27;t say anything new to the people who use local image generation on a regular basis. But I think it&#x27;s still useful to write about for the general public, for the people who are only considering maybe getting capable hardware and thinking what they will get out of it, and so on.</p>
+<p>So first, maybe a pleasant surprise or something like it, is that the hardware requirements for image generation are maybe less demanding than for LLMs. Because with the LLMs, with coding and tasks like that, people feel that however capable their hardware is, it&#x27;s not enough. And what they feel is enough is too expensive, and so on. You might run a model even on a common personal computer, but it would be a very simple and small model and not really capable. So you can run a bit bigger models on laptops like mine with 48 GB of unified memory, and you get into the territory of like 27B models and so on. But still, it&#x27;s a far cry from the biggest ones like Kimi K3 and GLM and the biggest versions of DeepSeek and so on. And you feel that it would be great if you could run them too, but it would be very costly, and you still won&#x27;t get their frontier level fully. Even if you spend a lot of money on the hardware and almost turn your apartment into a data center, you still won&#x27;t get a Fable-class model at home. And so there is, like, it&#x27;s always a source of frustration for the local community.</p>
+<p>And with image generation, the situation is somewhat better in the sense that to run <a href="https://huggingface.co/Tongyi-MAI/Z-Image-Turbo">Z-Image</a>, which is one of the most popular open models, you need much less expensive hardware than for running like the most well-known brand names in local LLMs. I don&#x27;t remember exact requirements, but the thing is my MacBook with 48 GB of unified memory sometimes feels like overkill: I can run image models and still have plenty of memory to spare. And it&#x27;s good because it lets me do it in the background without worrying that I&#x27;m hogging all the memory, and I can still do some completely different tasks at the same time without worrying about that. Like something memory-bound: people usually complain about browsers and browser tabs eating too much memory, so when an image generation model like Z-Image is running on my computer, I don&#x27;t really worry about a browser with tabs being open at the same time.</p>
+<p>And there are some models that require more hardware, like MiniMax-H3-Image, so I haven&#x27;t tried it on my hardware, but it would presumably be very slow and it&#x27;s not a good fit. But it&#x27;s not like I&#x27;m worried too much about that. I don&#x27;t feel like I&#x27;m missing so much here as I do with local LLMs, where I understand that the coding capabilities would increase very noticeably if I just had infinite memory. And the image generation capabilities probably not so much; it still won&#x27;t be another Nano Banana with all its capabilities. It would get better than what I currently have, but not by such a large margin. So it feels like if you need image generation at all, it&#x27;s more feasible for some local use now. “Some” is doing a lot of work in this sentence because, as I said, you won&#x27;t get Nano Banana capabilities.</p>
+<p>The thing that you need to be ready for is the slower speed of generation. Because recent modern versions of the cloud models, like Nano Banana, they are not instant. Not instant, but they are pretty quick. With local image generation, it can be slower, depending on the model you use and the resolution of the image that you need. It might be under a minute for simpler things; on my laptop, especially at lower resolutions, I can get a result in time that&#x27;s still measured in seconds, not minutes. And if I run MOSS-Image, the recent darling of the local image generation community, things start to get noticeably slower. At a resolution of about 1000 by 1000 pixels, the generation time is measured in minutes.</p>
+<p>And I don&#x27;t worry about that much because I mostly don&#x27;t batch image generation. I don&#x27;t need lots of images at the same time. Maybe lots of iterations over the same image sometimes. If I had to generate loads of images, like assets for games, so I had an asset factory which needed to churn out a lot of them, that might be a concern for me. But with image generation, I am okay with that slowness. Maybe it would get on someone else&#x27;s nerves, but I personally feel that it&#x27;s a background task while I&#x27;m dealing with something else. I can say an image should be generated and then switch to some other window and do some other things, and then return to that image when it&#x27;s ready. So I&#x27;m not really bothered by the time of generation, but it&#x27;s a thing to keep in mind.</p>
+<p>Also, if I generate lots of images in a row, my laptop gets hot and starts the fans. And I would be concerned if I did that like every day for prolonged periods, and I would think is it healthy for my laptop to become so hot for so long. But since I only need it occasionally, I also don&#x27;t bother about that. I feel that probably there won&#x27;t be some big lasting damage from it getting hotter occasionally, and that&#x27;s it.</p>
+<p>So with the requirements and the performance, things are better than with LLMs regarding requirements. They are not as good as people would love them to be, but enough for me regarding performance and the speed of generation. But the real crux of it, I think, is the capabilities. Because the question is just: are these models as good as the cloud ones, so would people actually like to use them? And results are a mixed bag for me here.</p>
+<p>Because on one hand, you can get some decent images depending on your task, of course. But for some applications, that&#x27;s enough. You can get a translucent rock statue of a capybara, which is presented at the beginning of this post. Things being translucent, and so on—these are the things you can get out of local models.</p>
+<p>And then the limiting part. First, there are things that were hard for image models for a long time, like showing like huge amounts of texts in the image without it being garbled. Or creating screenshots that look realistic that could pass for a real screenshot of the same app. That people might not notice the difference. Photo realistic images that cannot be readily distinguished from a photo by a naked eye. All those kinds of things were only achieved by cloud models in the last year. Where people started saying, &quot;Oh wow, I can&#x27;t tell if it&#x27;s an image made with Nano Banana or a real photo. Oh wow, the screenshot looks like just a real screenshot,&quot; and so on. And these levels have not been achieved by local models yet, as far as I see. Think of it as like cloud models before recent ones like ChatGPT Images 2.0, which came out in the beginning of this year, I think. Before like modern Nano Banana versions, think of the cloud models with image generation how they were like last year in 2025. That&#x27;s the level that local models can be compared with. So it really depends on whether you need the capabilities that emerged in the last year or you are content with the models that came before.</p>
+<p>Also, the image editing capabilities, I have not tested them as much as generations, so I won&#x27;t speak fully sure yet. But it seems they are present if you need some basic stuff, like, &quot;I want to change the color of a specific part of an image.&quot; You can do that with models like Qwen Image; they are capable not only of generation but also of edits like that. But I&#x27;m not sure about some more complicated edits, about like getting a character from one image and placing it in the world shown on the second image, which are totally different. It&#x27;s achievable with Nano Banana and models like that, but I haven&#x27;t tried it yet with local models, and I think there will be problems with that. So maybe it&#x27;s also like editing capabilities are present but at the same level the cloud models had them last year, maybe before Nano Banana came out. So I think that local models will get better over time and it will be interesting to follow. Because there are things to be desired right now.</p>
+<p>And the most important thing, maybe, is this: with local models, maybe not all of them, but at least some, you need to write your prompts in a much more detailed, specific, and literal way due to the thing I talked about earlier. With cloud models such as Nano Banana, you probably have this translation layer done by an LLM between you and the image generation model that gets your prompt and thinks. The word &quot;thinking&quot; is not quite right, but for lack of a better word, the LLM thinks about your prompt and creates a prompt better suited to convey your intent to the image generation model, which is more dumb and more suited to dealing with simple descriptions of objects than high-level concepts. So, with local image generation models, by default you don&#x27;t have that layer.</p>
+<p>So, one of the options is becoming that layer yourself by thinking: &quot;How should my prompt be written?&quot; so that even a simple image generation model would understand what I want. And you can do it yourself, like take your more conceptual abstract intention, what you want to get in the end, and translate it in your head into something more simple and more descriptive of specific objects in the image, and feed in the result of that translation as a prompt. But that&#x27;s like time consuming; you have to think constantly to do that translation. It requires some skills that some people could translate better and some worse. So, it would be better, of course, if that was done automatically, and it actually can be done automatically, because the simplest thing you can do is you can just open any cloud chatbot that you use and just say that: &quot;Okay, I have this idea, I need to generate a prompt for the image generation models,&quot; then this cloud LLM can generate it for you and you can just copy paste its result. Like adding that translation layer by calling cloud model, but the more hardcore and maybe more true to the local model ways is to use local LLM for that.</p>
+<p>And it&#x27;s quite achievable, I&#x27;ve tried, and you can even unite it in a single shell alias or something. So, now I have different shell aliases. One of them just runs an image generation model for me with words that I type after the shell alias on the same line. It takes what I write after the alias itself as the prompt, feeds it to the model, and saves the result as a file on my disk. And I do it via the Draw Things CLI tool on my Mac. Draw Things is an app to use local generation models on Mac, and it has both a GUI version and a CLI version. For the shell alias, I asked it to call the CLI version. So, this is the simpler version I have.</p>
+<p>But I also have now a more complex version of the same alias. I have a second alias that&#x27;s written slightly differently. It takes my input but doesn&#x27;t feed it directly to an image generation model. It calls a local LLM and feeds it my input, stating that it&#x27;s an intention that should be turned into a prompt for image generation models. Then the local LLM creates this prompt for me, it gets passed to the image generation model, and the result is saved. So, I just type one shell alias and my intention, what I want to achieve, and it handles the rest in a two-step process where first the LLM is called and then the image generation model is called with the result of the LLM&#x27;s work. And it&#x27;s convenient, but it&#x27;s slower than simply calling image generation models directly. The system has to maybe load an LLM into memory if it hasn&#x27;t been already, and then wait till the LLM fully gives the answer at its tokens-per-second speed, which obviously doesn&#x27;t break world records on my laptop. So, it adds to the time that&#x27;s required, but the images come out better.</p>
+<p>So, for this reason, I have two shell aliases. If I have some very simple and specific prompt and I don&#x27;t really care about making it better, I can just call the image model directly. If I have another situation where I want the best quality and I&#x27;m willing to wait for it, I can call the second shell alias to make the LLM improve my prompt first. So, this two-step process actually is a real helper when you don&#x27;t need to translate your intention yourself into a prompt language that the image generation model will understand. But it just feels like a part of the routine was outsourced, not the interesting part, like thinking of the intent itself, like what I actually want to show. So, it&#x27;s nice, and I think it&#x27;s not so obvious because people might blindly compare Nano Banana with local image generation models by saying: &quot;Hey look, we put the same prompt in both and Nano Banana seems so much better.&quot; But maybe the problem wasn&#x27;t in the Nano Banana capabilities per se, maybe it was that we should have given the local model a more specific prompt that we can get with the help of an LLM, and then its results will be better and closer to Nano Banana.</p>
+<p>I already felt it by myself because I have a weird prompt from a friend where it describes the situation like sitting... &quot;Here we are in the middle of a night sitting on a burning KamAZ truck in the middle of a swamp and a bear is finishing eating my bicycle.&quot; And it&#x27;s like a funny way of describing a camp trip going wrong. It&#x27;s not a real situation, it&#x27;s an exaggeration, but still it ironically conveys the hardships of going camping. And this irony is often lost on the dumb models. They don&#x27;t understand that it&#x27;s supposed to be a funny situation, and they also lose half of the objects from the plot if they are fed it directly in the way I described above. They are showing something different, like a bear sitting on a truck without any people in the image, and so on. And cloud models like Nano Banana are sticking much closer to it, and they understand in a way, in their own way, not as a human understanding, that it&#x27;s a situation where people are stranded because a bear is dangerous, so they have to sit on a truck, but this truck is burning, so they are in danger regardless. So it&#x27;s like lots of problems from all sides, and they picture people on the KamAZ truck and bear with a bicycle nearby, and they show a result that&#x27;s similar to what a person imagines in the head when they see it. So the local models just do like half of things that were requested on the prompt if it&#x27;s fed directly in this way, but if you pass the same prompt through LLM first, you can get the result to be much closer to what you imagined. And it specifically lists like people sitting on top of KamAZ, specifically like saying how a bear should hold a bicycle, things like that, that LLM adds them to the prompt, and then the local model result with it becomes much better.</p>
+<p>So, it&#x27;s interesting how the thing that capabilities of the model rely on in the highest degree are not some technical things like choosing a sampler, like setting all the parameters like steps and CFG and so on, but just being better with prompting, and LLMs can help with that, so you don&#x27;t have to waste lots of time on that. It was an interesting lesson.</p>
+<p>So, and maybe the last part of what I want to talk about is that tools I mentioned just samplers and CFG and steps and so on. So, how technically it looks like on Mac. The simplest way is just use the app Image Playground. It&#x27;s pre-installed in macOS and it can generate images locally, but not very good image. I don&#x27;t even know what model it uses, but it&#x27;s not the best one in the world, and it&#x27;s like maybe a good option for the people who are casual users who just like when things are pre-installed and they don&#x27;t have to look for them. They can just write their prompts and get results. I think it&#x27;s a good thing that Apple did that, but I didn&#x27;t even use it extensively. I just tried it a bit and then I was off to try the models that I choose personally.</p>
+<p>An app slightly more complicated for Mac for this is called Draw Things, and there you can install different open image generation and even video generation models. I haven&#x27;t really tried video generation because it&#x27;s too slow for my Mac and quality is not good enough. I might use it in some scenarios, but only a few, and image generation feels more capable for me. So, back to Draw Things for image generation. You can download models and also LoRAs, like low-rank adaptation stuff for them, that is used to fine-tune a big model on a specific task. People use it when they want to give models some capabilities they don&#x27;t have by themselves. So, for example, maybe an image generation model is bad at generating KamAZ trucks. They weren&#x27;t really present in its data set or something. Someone can train a LoRA on images of KamAZ trucks specifically, and then the model with such a LoRA could do much better at creating images with a KamAZ truck in them.</p>
+<p>So, I downloaded some models and some LoRAs in Draw Things. Draw Things is less casual than Image Playground, obviously, but it&#x27;s still not a hardcore professional tool. It&#x27;s some middle ground. So, I played with it and you can set different parameters there, like the number of steps for generation. More steps can give a better result, but generation takes longer. So, it&#x27;s a trade-off. And when you apply LoRAs, you can choose the percentage, how strongly they apply. So, there are quite a few knobs for you to tweak to try to make your images as good as they might be.</p>
+<p>And it&#x27;s quite a rabbit hole because with Nano Banana you just like, you can reword a prompt, but that&#x27;s pretty much it. You don&#x27;t really have any knobs to tweak, so you&#x27;re just at the mercy of the model, and you just get a result you&#x27;re happy with or not. And the only thing is to try to reprompt if you are not happy. And here you have lots of things to try to change. Like the model itself, because there are several with their own pros and cons, and people are arguing which is better, as it always happens. And some are better for one thing, some are for another. Like, for example, Illustrious XL was trained mostly on anime images. So, it has like this, its own area, and it might be better in this but worse than some others, and so on.</p>
+<p>And then you have fine-tunes of models. Okay, let me start from the beginning. There was the Stable Diffusion model, which is widely known. Then there was Stable Diffusion XL, which became bigger. It went from like a billion parameters to three billion parameters, and it was considered huge at the time. It doesn&#x27;t really sound huge today. Lots of the local image generation community uses SDXL as a base, but often not the base model itself. Illustrious XL was based on Stable Diffusion XL but with this anime direction. SDXL became a base for a lot of things, and then Illustrious XL, based on it, also became a base for a lot of things such as fine-tunes, because some people were not quite happy with the base Illustrious XL either. They created fine-tuned checkpoints like WAI Illustrious XL, and it&#x27;s also a whole small ecosystem of people using it.</p>
+<p>And then there are LoRAs, as I said before, low-rank adaptation, which also steer a base model in some specific direction. And the LoRAs can be applied to the Illustrious XL or to WAI Illustrious XL. And so you can choose a model and then a model version and then a model fine-tuned checkpoint and then LoRAs on top of that. So there are lots of things to choose from. And then there are all these parameters when generated with the setup you chose. You can tweak the strength of the LoRAs, you can tweak the CFG which is like how strictly the generation adheres to your prompt. You can use negative prompts, you can use specific trigger keywords for LoRAs. There are lots of stuff that you can think about, and it might lead to somewhat different results. And if you have a scenario in your head and you think how should I better generate an image based on that scenario, you can try different options and combining LoRAs together, for example. And that very quickly leads to combinatorial explosion, naturally. So you can&#x27;t really try all the possible options. You have to choose. And it&#x27;s not easy, and you can spend lots of time here.</p>
+<p>I think maybe musicians have a similar experience, like when guitar players have all the effect pedals and they try to combine them, and they are arguing over which is better, and they are buying new ones. It&#x27;s a process that can swallow any amount of time. Instead of playing music, you can spend all your time trying to get the perfect sound and then not get any decent song. If you were spending your time actually writing and rehearsing songs, you would probably get much further. So it&#x27;s like a slippery slope. You can&#x27;t easily get out. It&#x27;s like quicksand. It can swallow you whole, and you&#x27;ll have no time and maybe no decent results either, but it&#x27;s up to you.</p>
+<p>And maybe for some it works well, and they really understand what models there are and what capabilities they have. Now they are able to quickly choose the best one for the task, and they know what parameters they will use. I&#x27;m not sure how much time people are usually spending on that. But also new models appear over time. So it&#x27;s like an endless process of trying just to understand. So it&#x27;s both a blessing and a curse. It&#x27;s much more steerable than Nano Banana. It gives you many more tools to control it and steer. But the curse is also that it gives you many more tools to control and steer, and you can spend your whole life trying to make sense of it. And still maybe get worse results than Nano Banana would give you without all of that. So it&#x27;s mostly for people who like tinkering, I think, who enjoy the process as much as the result or even more. It&#x27;s like a way of life, just like there are people who like to tinker with guitar pedals or with gadgets or with pretty much anything else, like fishing rods. All those people who obsess over different kinds of tools will find plenty to obsess over here.</p>
+<p>OK, so I told you about Draw Things. But then there&#x27;s ComfyUI, the next step up to a more professional way of doing things. It requires you to deal with workflows. In Draw Things you have a number of parameters which are selected in drop-down menus and so on. ComfyUI splits your whole flow into steps. Here is the step of choosing a model. Here is the step of choosing a LoRA if you use one. Here is the step of choosing the second LoRA if you also use one. Here is the step of entering the prompt. Here is the sampler. If you upscale it, here is the upscaling step, and so on. The number of steps depends on you: there are several in the base workflow, but you can add many more. So it&#x27;s much more professional and flexible, because you can save your workflows, share them with other people, tweak them a bit. You can skip a step easily or turn it off and on. If you do lots of image generation and you need to tweak the settings often, it probably makes it much easier than clicking things in the general GUI in programs like Draw Things.</p>
+<figure class="workflow-example" id="workflow-example"><a href="comfyui-workflow.png" target="_blank" rel="noopener"><img src="comfyui-workflow.png" alt="ComfyUI node graph with checkpoint, LoRA, prompt, sampling, decoding and image-saving stages, and a pyramid image preview on the right" width="3680" height="2392" loading="lazy"></a><figcaption>An illustrative ComfyUI workflow graph showing the model, LoRA, prompt, sampler, and decoding stages, with a separate pyramid preview panel. <a href="comfyui-workflow.png" target="_blank" rel="noopener">Open full-size view</a></figcaption></figure>
+<p>But if you only generate images occasionally, it might feel like complicated, incomprehensible, bloated, overkill stuff that you don&#x27;t really need. Draw Things might be much easier for you, and here you need to get into this whole flow of using workflows. So not all people need that, and complicated workflows can quickly turn into some spaghetti-like structure that you need to reason about. So you go deeper into the rabbit holes of constant tweaking and so on.</p>
+<p>But if you need the best possible results, maybe professionally you need to generate lots of images in a similar style and only change some part of them. So all those images will be used in one game and have to retain the same aesthetic while changing some nuances. So probably it&#x27;s better to do that in ComfyUI and change only some of the steps and leave the others unchanged. It&#x27;s a professional tool used by many, and I&#x27;m not sure if I need it, and I&#x27;m not sure if you need it. But I don&#x27;t have professional ambitions that are tied to image generation on a massive scale. I only generate some specific images from time to time that might be useful for my work in some scenarios. There might be easy scenarios like sending a colleague an idea and envisioning it in image form. If the image is not very polished, it&#x27;s still okay because it&#x27;s for internal use. So I don&#x27;t feel that my work requires me to understand ComfyUI, but it&#x27;s still interesting to tinker with. And maybe that would lead to my understanding this world more. Maybe that would help me in the future when I get more skills and put them to some use. But I&#x27;m not quite sure yet. So it&#x27;s kind of an open question for me. I may share more of my thoughts on ComfyUI later if I have more experience with it.</p>
+<p>But for now, I think I&#x27;ll close this blog post saying that actually I quite enjoy it. I think I enjoy two parts here. Some of it is being independent of the companies and their policies and their limits and so on. Like, you know, Nano Banana has some limit of image generations per day. Even for the free tier, I don&#x27;t usually hit that limit. But I know it&#x27;s somewhere there, and I like that I can generate as much as I want, as much as my hardware will let me, if I want at home. And also there are those guardrails, mostly about adult stuff. I don&#x27;t need to generate adult stuff every day. But at the same time, I like the idea that I can, that nobody restricts me in that regard. And that it&#x27;s up to me. The feeling that it&#x27;s up to me is even more valuable for me than the images themselves.</p>
+<p>But the most pleasant thing might be that yesterday I went to some event where for some of the time there were talks not really relevant for me. So I had some time when I had nothing to do, but I had my laptop with me, and there was no good Wi-Fi at the place where the event was. So I decided to practice my generation skills for a bit. I opened my laptop and ComfyUI and started tweaking its settings and trying different prompts, feeling that I understood a bit more about ComfyUI, about what works in prompts, and about the model that I tried. And I was doing that being completely offline. I didn&#x27;t turn my Wi-Fi on on the laptop at all. And I enjoyed that. Now my laptop has these capabilities.</p>
+<p>And once you feel it, it feels natural. Like, of course, a laptop should be able to generate images without being connected to the internet. It&#x27;s like, of course, my laptop has a calculator app and it&#x27;s pre-installed, and it can make calculations for me. And it works without internet. It doesn&#x27;t require any corporation and its servers. It doesn&#x27;t require online access. It doesn&#x27;t depend on some limitations. Like, it would be weird if Google told us how many calculations we can do per day on a calculator. It doesn&#x27;t feel right. So once I tried image generation locally, now I feel the same thing about it. Like, it should be part of my laptop just as a calculator. I don&#x27;t use it every day. I don&#x27;t use a calculator every day, and I don&#x27;t use image generation every day. But I want them to be there when I need them. I want them to be part of my computer wherever we are, regardless of whether we have an online connection or not. Regardless of what some corporation thinks and what limits it sets. It just feels like the way things should be. Even if I will only use it occasionally, I quite like that. Now I have these capabilities in my laptop as opposed to my previous one, which was not good enough for image generation at such scale. That&#x27;s all.</p>
+
+      </div>
+
+      <section id="how-made">
+        <h2>How this page was made</h2>
+        <p>
+          The essay was dictated and transcribed through the existing local
+          Whisper large-v3-turbo / whisper.cpp workflow, cleaned up locally by Qwen3.8-27B, and checked against the raw
+          text by GPT-6.1 Sol through Happy. No independent listening review is claimed.
+        </p>
+        <p>
+          The page layout, CSS, and title were authored by local <code>qwen/qwen3.8-27b</code> (MLX 4-bit,
+          LM Studio native REST API, reasoning off, temperature 0.3, 32,768-token context) on the author's MacBook with
+          48 GB unified memory. GPT-6.1 Sol mechanically inserts the checked prose and finalizes factual metadata; it does
+          not redesign the page. Reading fixes are recorded below. The author supplied both screenshots after the first page-generation request; Qwen then wrote their captions and figure markup. Published with the author's approval on 2026-11-29.
+        </p>
+        <ul>
+          <li>Checked prose: <a href="text.md">text.md</a></li>
+          <li>Processing notes: <a href="processing.md">processing.md</a></li>
+          <li>Source dictation: <a href="../../dictation/20261129-1556-post004.txt">20261129-1556-post004.txt</a></li>
+          <li>Cleanup prompt: <a href="../../prompts/012-cleanup-post004.md">012-cleanup-post004.md</a></li>
+          <li>Page prompt: <a href="../../prompts/013-page-post004.md">013-page-post004.md</a></li>
+          <li>ComfyUI figure: <a href="../../prompts/014-workflow-figure-post004.md">prompt</a> · <a href="../../raw/014-workflow-figure-post004--qwen_qwen3.8-27b--20261129-172352.md">raw output</a></li>
+<li>Draw Things lead image: <a href="../../prompts/015-lead-figure-post004.md">prompt</a> · <a href="../../raw/015-lead-figure-post004--qwen_qwen3.8-27b--20261129-172841.md">raw output</a></li>
+<li>Raw cleanup output: <a href="../../raw/012-cleanup-post004--qwen_qwen3.8-27b--20261129-170032.md">../../raw/012-cleanup-post004--qwen_qwen3.8-27b--20261129-170032.md</a></li>
+          <li>Raw page output: <a href="../../raw/013-page-post004--qwen_qwen3.8-27b--20261129-171508.md">../../raw/013-page-post004--qwen_qwen3.8-27b--20261129-171508.md</a></li>
+        </ul>
+        <p>
+          Run metadata — cleanup time: <code>601.96 seconds; one complete reply, no reasoning tokens.</code>; page generation time: <code>316.23 seconds for the page; 28.70 seconds for the ComfyUI figure; 18.58 seconds for the Draw Things lead-image caption.</code>;
+          attempts: <code>One cleanup attempt, one page-generation attempt and two figure/caption follow-ups after the screenshots arrived.</code>; frontier fixes: <code>GPT-6.1 Sol checked the cleanup against the raw transcript, corrected names, grammar and transcription reversals, preserved uncertainty, linked the requested source, and qualified the steps/quality claim. Details and unresolved fragments are in processing.md. It mechanically inserted all 40 checked paragraphs and Qwen’s two screenshot components, corrected the workflow’s incorrect capybara alt text to pyramid, changed the premature Published label to Draft, fixed faint text in light mode and text on accent backgrounds in dark mode, and filled provenance fields.</code>; left as generated:
+          <code>Qwen’s layout, typography, warm color palette, caption wording, full-resolution screenshots and verbose run-metadata styling. Unnecessary screenshot metadata was removed at the author's request; image pixels are unchanged. No new image-generation experiment was run.</code>.
+        </p>
+        <p class="provenance-note">
+          The source's cloud-architecture explanations and local/cloud performance comparisons remain tentative. Chromium checks passed at 375px and 1440px in light and dark modes: all 40 essay paragraphs match the checked text, both supplied screenshots load, local links resolve, and no horizontal overflow or clipped text was found. Minimum measured text contrast is 5.32:1 in light mode and 4.58:1 in dark mode. Publication labels were finalized after the author's approval.
+        </p>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <span class="draft-tag">Published 2026-11-29</span>
+      <span>Unified Memory · it works on my machine</span>
+      <a href="../../index.html">Back to home</a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "model": "qwen/qwen3.8-27b",
+  "input": [
+    {
+      "type": "text",
+      "content": "You are the local model authoring post 004 of Unified Memory. The author has supplied a Draw Things screenshot showing the translucent capybara example and its settings. The actual screenshot pixels accompany this request. It is a different file from the ComfyUI graph with the pyramid preview.\n\nReturn ONLY the HTML contents of the existing figure#lead-example, no code fence, no surrounding figure, no CSS or explanation. The figure already has responsive img and caption styles.\n\n- Use a normal full-size link containing img src=\"draw-things-capybara.png\", width=\"3680\", height=\"2394\", meaningful alt, loading=\"eager\". The file is the author's supplied screenshot, not a standalone export of the generated picture.\n- Then one concise figcaption. Describe the translucent mineral capybara shown in Draw Things. The screenshot visibly has MOSS Image SFT selected, LoRA disabled, image size 1152x768, 30 steps and Text Guidance 3.0. You may mention the model and size briefly, attributing them to the displayed settings; do not invent generation duration, exact quantization or benchmark results. No claim that this is the ComfyUI graph used to make it. Do not confuse the screenshot's 3680x2394 size with the displayed generated-image setting of1152x768.\n- Include a link to the full-size same PNG for inspecting the settings. No script, external image or new essay prose. The reader should know this is a screenshot containing the image, rather than the original generated-image file."
+    },
+    {
+      "type": "image",
+      "file": "posts/004/draw-things-capybara.png",
+      "sha256": "00d3cff0606ee4cd9b85a74469aa4023096537987a90267f5d56b194d1e1f28d",
+      "note": "Actual PNG embedded as image input; hash descriptor avoids duplicating the base64 bytes."
+    }
+  ],
+  "temperature": 0.3,
+  "max_output_tokens": 16000,
+  "reasoning": "off",
+  "context_length": 32768,
+  "store": false
+}

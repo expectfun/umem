@@ -1,0 +1,13 @@
+You are the local model building post 004 of Unified Memory. You already authored its HTML/CSS in a separate request. Since that request, the author supplied an actual ComfyUI screenshot. Write a small figure component to add to your page beside the essay's workflow discussion. The actual screenshot pixels accompany this prompt as image input.
+
+Return ONLY valid JSON with two string fields: "css" (minimal self-contained CSS for .workflow-example) and "html" (one complete figure, class="workflow-example", id="workflow-example"). No code fences or other output.
+
+Requirements:
+- Public asset comfyui-workflow.png in the same directory as the page, PNG 3680 x 2394. Use this exact src; width/height attributes; meaningful alt; loading=lazy; responsive image width100%, heightauto. Put the img in a normal link to the same full-size file, so readers on phones can inspect the graph. No script or external asset.
+- Match a quiet long-form editorial page. Existing inherited variables: --ink, --ink-soft, --ink-faint, --accent, --line, --surface; body light/dark already implemented. For caption readability use --ink-soft, not --ink-faint. No fixed wide layout or horizontal overflow. Your figure will be inserted after the first paragraph explaining ComfyUI workflow stages. Main text max-width42rem; parent article has padding and a max-width of roughly62rem.
+- Caption should be concise and factual: this is a ComfyUI graph with checkpoint/LoRA/prompt/sampler/decoding/save stages and a separate pyramid preview. Do not imply this graph generated the capybara image from the beginning of the essay. The screenshot is an illustrative workflow, not proof of settings or timings for the capybara. No generation-duration claim; a “0.00s” UI status is not a measured render time.
+- Do not transcribe every filename or setting into the caption or invent any. Describe the screenshot from the actual pixels. Clearly give readers a way to open the full-size view.
+- Do not rewrite any essay prose or return an entire page. Your component and CSS will be mechanically inserted into the page you authored; source and raw replies will be archived.
+
+Context from the author's essay:
+“ComfyUI splits your whole flow into steps. Here is the step of choosing a model. Here is the step of choosing a LoRA if you use one. Here is the step of choosing the second LoRA if you also use one. Here is the step of entering the prompt. Here is the sampler. If you upscale it, here is the upscaling step, and so on.”

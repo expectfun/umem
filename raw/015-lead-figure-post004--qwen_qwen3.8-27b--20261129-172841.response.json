@@ -1,0 +1,16 @@
+{
+  "model_instance_id": "qwen/qwen3.8-27b",
+  "output": [
+    {
+      "type": "message",
+      "content": "<a class=\"full-size-link\" href=\"draw-things-capybara.png\"><img src=\"draw-things-capybara.png\" width=\"3680\" height=\"2394\" alt=\"Draw Things interface showing a translucent capybara sculpture with violet, green, and amber mineral banding\" loading=\"eager\"></a>\n<figcaption>A translucent capybara sculpture rendered in Draw Things, featuring flowing bands of deep violet, sea green, and honey amber stone. The displayed settings show MOSS Image SFT selected with LoRA disabled, an image size of 1152x768, 30 steps, and a Text Guidance of 3.0. <a href=\"draw-things-capybara.png\">Inspect the full-size screenshot</a> to review the interface and settings.</figcaption>"
+    }
+  ],
+  "stats": {
+    "input_tokens": 355,
+    "total_output_tokens": 175,
+    "reasoning_output_tokens": 0,
+    "tokens_per_second": 17.47621850865366,
+    "time_to_first_token_seconds": 7.912
+  }
+}
