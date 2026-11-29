@@ -83,3 +83,9 @@ Chromium checks passed at **375px / 1440px**, **light / dark**: exact prose, bot
 Left as generated: the warm serif reading design, full-resolution screenshot presentation and full-size links, caption wording, verbose inline-code styling of run metadata, and unused image-placeholder CSS. Source screenshots remain unoptimized originals; this is not an image-download performance test.
 
 After the author's explicit instruction to publish, publication labels replaced draft labels and the home page gained a link to installment 004. Following a privacy review of the complete 28-file publication set, the author explicitly requested metadata removal and publication. The essay and screenshot pixels are retained exactly. Existing published posts remain unchanged. Public text, prompts and raw replies are included in the publication commit; private WAV files and scratch scripts/browser outputs remain ignored.
+
+## Authorized image delivery update
+
+After publication, the author reported slow image loading and explicitly approved using WebP display copies while retaining the PNGs through the full-size links. This author-requested update is an exception to the usual rule that published pages are frozen; the essay, layout and original model outputs are unchanged.
+
+GPT-6.1 Sol converted both metadata-stripped PNGs using `cwebp -q 85 -metadata none`, at their original dimensions. The capybara WebP is 330,270 bytes and the workflow WebP is 162,696 bytes: 492,966 bytes combined versus 7,106,417 bytes for the PNGs, a 93.1% reduction in image payload. WebP uses lossy compression; the PNG links retain lossless detail for inspection. Fine-text and image-detail crops were compared before approval. The page now requests WebP for both images; the provenance text records this delivery change.
