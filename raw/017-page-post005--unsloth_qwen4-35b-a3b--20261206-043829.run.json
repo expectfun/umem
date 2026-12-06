@@ -1,0 +1,12 @@
+{
+  "seconds": 55.95,
+  "output": "raw/017-page-post005--unsloth_qwen4-35b-a3b--20261206-043829.md",
+  "stats": {
+    "input_tokens": 2882,
+    "total_output_tokens": 2237,
+    "reasoning_output_tokens": 0,
+    "tokens_per_second": 44.54205271771063,
+    "time_to_first_token_seconds": 5.709686
+  },
+  "has_message": true
+}

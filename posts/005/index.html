@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Flower Growing Through Asphalt | Unified Memory</title>
+<meta name="description" content="First impressions of running Qwen4 35B locally on a MacBook with unified memory—vibes, not benchmarks. Post five of Unified Memory.">
+<style>
+/* ── reset & base ─────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:#faf9f7;--fg:#1a1a1a;--muted:#5a5a5a;--accent:#3b6e4f;
+  --card-bg:#f0efec;--border:#d4d2ce;--link:#2a5e3f;
+  --focus-ring:0 0 0 3px rgba(59,110,79,.55);
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#141816;--fg:#e2e0dc;--muted:#9a9892;--accent:#7cc49b;
+    --card-bg:#1c2320;--border:#2e3530;--link:#8dd4ab;
+    --focus-ring:0 0 0 3px rgba(124,196,155,.5);
+  }
+}
+
+html{font-size:clamp(17px,1.15rem + .2vw,20px)}
+body{
+  font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  background:var(--bg);color:var(--fg);
+  line-height:1.72;-webkit-font-smoothing:antialiased;
+  min-height:100vh;display:flex;flex-direction:column;
+}
+
+/* ── focus ─────────────────────────────────────── */
+:focus-visible{outline:none;box-shadow:var(--focus-ring);border-radius:3px}
+a:focus-visible{text-decoration:underline}
+
+/* ── layout ────────────────────────────────────── */
+.page-wrap{width:100%;max-width:42rem;margin:0 auto;padding:1.5rem 1.25rem}
+@media(min-width:600px){.page-wrap{padding:2.5rem 2rem}}
+
+/* ── nav / breadcrumb ──────────────────────────── */
+.breadcrumb{font-size:.82rem;color:var(--muted);margin-bottom:1.8rem}
+.breadcrumb a{color:var(--link);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .15s}
+.breadcrumb a:hover,.breadcrumb a:focus-visible{border-bottom-color:var(--link)}
+
+/* ── draft banner ──────────────────────────────── */
+.draft-banner{
+  background:var(--card-bg);border:1px solid var(--border);border-left:4px solid #c0872e;
+  padding:.65rem 1rem;margin-bottom:1.6rem;font-size:.82rem;color:var(--muted);
+  border-radius:3px;line-height:1.5;
+}
+
+/* ── header ────────────────────────────────────── */
+article>header{margin-bottom:2rem}
+h1{font-size:clamp(1.45rem,1.1rem + 1.6vw,2rem);line-height:1.25;font-weight:700;margin-bottom:.35rem;letter-spacing:-.01em}
+.byline{font-size:.85rem;color:var(--muted)}
+
+/* ── essay body ────────────────────────────────── */
+#post-text p{margin-bottom:1.25rem;text-align:left;overflow-wrap:break-word;hyphens:auto}
+#post-text p:last-child{margin-bottom:0}
+
+/* ── provenance / how-made ─────────────────────── */
+#how-made{
+  margin-top:3rem;padding-top:1.6rem;border-top:2px solid var(--border);
+  font-size:.84rem;color:var(--muted);line-height:1.65;
+}
+#how-made h2{font-size:1rem;font-weight:700;color:var(--fg);margin-bottom:.75rem}
+#how-made ul{padding-left:1.3rem;margin-bottom:1rem}
+#how-made li{margin-bottom:.45rem;overflow-wrap:break-word}
+#how-made a{color:var(--link)}
+
+/* ── footer ────────────────────────────────────── */
+footer.site-footer{
+  margin-top:auto;padding:2rem 0;text-align:center;font-size:.78rem;color:var(--muted);
+  border-top:1px solid var(--border);
+}
+footer.site-footer a{color:var(--link)}
+
+/* ── misc ──────────────────────────────────────── */
+::selection{background:rgba(59,110,79,.25)}
+@media(prefers-color-scheme:dark){::selection{background:rgba(124,196,155,.3)}}
+</style>
+</head>
+<body>
+
+<main class="page-wrap">
+
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <a href="../../index.html">Unified Memory</a> — <em>"it works on my machine"</em>
+</nav>
+
+<div class="draft-banner" role="note">
+  Published · December 6, 2026.
+</div>
+
+<article>
+
+<header>
+  <h1>A Flower Growing Through Asphalt</h1>
+  <p class="byline"><time datetime="2026-12-06">December 6, 2026</time></p>
+</header>
+
+<section id="post-text">
+<p>Fifth post—a short one about the newly released Qwen4, with 35 billion parameters and only a few billion active.</p>
+<p>For context: about a month ago I got this laptop, decent enough to run local models, and at that time there were only Qwen3.6 models available. I installed some of them; they were getting old by modern standards. Then about two weeks later Inkling 2 Mini came out and people were raving about it. I installed it and wrote a previous post about it.</p>
+<p>Now Qwen4 has come out and people are raving about it, and I see posts like “dethrone Inkling” and “why would we need Inkling now?” I&#x27;m not sure how reliable these posts are—in the first days there is a lot of hype. Some of it has grounds and some might not.</p>
+<p>The thing is, because I mostly use cloud models and only use local models for now as a hobby, when I have time, I didn&#x27;t quite have enough time with Inkling before this one came out. And it&#x27;s a nice problem to have; I&#x27;m not complaining. It feels great that a supposedly better model came out when I haven&#x27;t even thoroughly tried out the previous one. Also, I keep both of them on my disk for now, so it&#x27;s not like I lose the previous one just because a new one came out. It just takes space on the disk and that&#x27;s all. It doesn&#x27;t require spending money—like if you want to use different cloud models at the same time, you have to pay for different subscriptions and all of that. Here you just keep separate big files on your disk.</p>
+<p>So it&#x27;s an interesting experience for me. I haven&#x27;t spent enough time with this new Qwen model to say anything definite about how it compares to Inkling and how capable it really is, but I gave it some little tasks. It was an interesting experience and it mostly did well for a model of its size—maybe better than all the previous ones, but I&#x27;m not quite sure about it yet. Also, it will be interesting to see how it creates the page for this blog post; that will be part of the test for me too.</p>
+<p>But generally, I want to talk not about specific capabilities but about some other things. If you are interested in capabilities, you can probably find some benchmarks and all kinds of stuff. I am sure people on r/LocalLLaMA are currently testing it to death and so on. I want to talk about the context and maybe the vibes: how it feels to use a more capable model.</p>
+<p>It&#x27;s interesting for me because from the beginning, when I was buying a laptop with 48 GB of unified memory, I knew that the models of that size were quite limited in what they could do. I knew that I probably would use cloud models much more. But apart from having some sense of independence from the big model providers, I also had another feeling, which I wrote about in the first post: I hoped that the models that could fit on this laptop would get more capable over time.</p>
+<p>And I got a bit of that feeling with Qwen4. I haven&#x27;t rigorously tested it, so I can&#x27;t say this with scientific accuracy, but the feeling I get is that they are getting more capable. I can describe it not in benchmarks but with more general words. Everybody knows that frontier cloud models nowadays can do some very impressive things. It&#x27;s impressive that even if you don&#x27;t really have the full idea in your head of what you need, you can give them semi-coherent rambling speech and they will cut through your ramblings. They will understand more or less what it is that you wanted, how to split it into pieces, how to check it for quality and so on.</p>
+<p>With small local models it&#x27;s usually the opposite. They can be capable of some tasks, but it&#x27;s like a junior on their first day working at a new company. You can ask a new employee to take that thing and take it over there, but you can&#x27;t right from the beginning give them tasks that require lots of context—like “write us a marketing strategy in an hour.” A new person in the company needs to understand first: what&#x27;s the product, what&#x27;s the audience, what are we selling to begin with, who would like it, why do they need it, what are the advantages and downsides, and all of that. It evolves over time. Big frontier models sometimes act like those more senior employees who already know the context needed for a task to be done. Small local models usually need to be given very small, specific and preferably independent little tasks: “do that specific thing in that specific way.” That&#x27;s why people use big frontier models for planning, for designing, for things that need that context, and then use small models to implement the stuff that the big models thought about.</p>
+<p>The feeling I get with Qwen4 is that it&#x27;s evolving in that direction, though in a much smaller way. It&#x27;s like a bit more experienced employee that can take more into account; it gets my intentions a bit better. It&#x27;s fascinating to see it evolve. It was fascinating, and still is, to see frontier models evolving with their capability jumps. It&#x27;s hard to look away when you see new things that were deemed impossible only some months before.</p>
+<p>But there&#x27;s something very interesting with local models too. Of course, they&#x27;re much smaller and simpler, and you can&#x27;t really give them the tasks that you would give to cloud models. It&#x27;s not as surprising, because the small local model won&#x27;t do things that weren&#x27;t previously done by a huge one. There&#x27;s less surprise in that, but it&#x27;s compensated by the fact that it&#x27;s running here on your laptop. You know that those capabilities it&#x27;s getting are yours in a way. Of course, they were created by another company, and that company might change its mind or stop releasing new models and so on, so you depend on it to some degree. But the models that are already released and downloaded by you cannot be taken away from you, unlike the cloud ones, so you can rely on that to a much greater degree. It&#x27;s a very liberating feeling when you see your own laptop gradually become a bit more capable and experienced. That was why I bought it to begin with. I wrote about it in the first post: I know the limitations of modern models, but I hope that they will evolve.</p>
+<p>It&#x27;s fascinating in its own way. It&#x27;s not like this huge, impressive thing that is a cloud model; it&#x27;s more like a flower growing through a crack in the asphalt. You see the limitations, the obstacles it has to deal with—the limited amount of memory in my case—but at the same time you see that it overcomes these obstacles and still grows. Maybe not as a huge giant tree, but still it is growing. And that&#x27;s a very interesting feeling.</p>
+<p>First, it means that if my feelings are right—if Qwen4 is really more capable than the previous one in the way that I feel—then, if the current trends continue, local models will become practically useful for many more things than they currently are. My laptop will become much more useful for me even with the internet turned off. That&#x27;s very promising and interesting. I would like it, I hope it will happen, and I&#x27;m looking forward to it.</p>
+<p>At the same time, for now it&#x27;s not very practical. I still use cloud models for most of the stuff, but it&#x27;s fascinating to look at. It&#x27;s like seeing something growing in front of you—something new, something not seen before, something that&#x27;s kind of new for all of humanity.</p>
+<p>Also, these growing capabilities pose some threats, because I&#x27;m sure that some people will misuse them. The more capable the local model, the harder it is to do something about it, because with cloud models, at least, you can ban the users. And it&#x27;s a double-edged sword. It&#x27;s a pity, because I&#x27;ve heard a story that Anthropic banned someone because they took their laptop on a trip to China. They ban users in China, so they thought that their user should be banned even though the user doesn&#x27;t live in China and was just visiting. It doesn&#x27;t sound fair, and that sounds like a threat: anything that cloud providers give to me can be taken away at any moment. Getting a local model is important for me in that regard. At the same time, cloud providers can also ban people who are criminals, and it&#x27;s not possible to do that with a local model.</p>
+<p>So I look at these model capabilities growing with both fascination and inspiration, and also dread. Some of it&#x27;s frightening too. But, well, it&#x27;s obvious that there&#x27;s no turning back; it&#x27;s not like it&#x27;s possible to do that. It&#x27;s both good and bad, but I&#x27;m a bit selfish in the way that I think of it primarily in terms of my usage. It&#x27;s my laptop, the models that I loaded on it. I know that somewhere some other people—some of whom have nefarious purposes—download these models too. But for me, the most important thing is what I&#x27;m capable of with my laptop. Now I feel that I&#x27;m getting more tools at my disposal, and that&#x27;s a very inspiring feeling. And I think of that first.</p>
+<p>But generally, I&#x27;m not sure what the future will bring, and neither do you. So here&#x27;s my “all vibes, no real stuff” post. But at least the page was created by the same Qwen4 I&#x27;m talking about, so you can judge its web design skills or lack thereof, and compare it to the previous posts, which were created by previous models. It&#x27;s an interesting thing about this website: the pages are created by different models, so let the post speak for itself, maybe. And maybe I&#x27;ll talk more about Qwen once I get to spend more time with it and get more experience.</p>
+<p>That&#x27;s all for now.</p>
+</section>
+
+</article>
+
+<section id="how-made" aria-label="How this page was made">
+<h2>How this page was made</h2>
+
+<p>The author dictated the essay. The raw audio was transcribed locally through Whisper&nbsp;large-v3-turbo / whisper.cpp. Qwen4 cleaned up the raw transcript text, and GPT-6.1&nbsp;Sol (via Happy) checked the result against the full transcript. No independent listening review is claimed.</p>
+
+<p>The page itself—title, HTML, CSS, layout—is authored by Qwen4. GPT-6.1&nbsp;Sol mechanically inserts the checked paragraphs and factual provenance into this template, then makes only readability fixes justified by inspection.</p>
+
+<h3 style="font-size:.9rem;font-weight:700;color:var(--fg);margin:1rem 0 .5rem">Model details</h3>
+<ul>
+<li><strong>Installed identifier:</strong> unsloth/qwen4-35b-a3b, displayed as Qwen4&nbsp;35B&nbsp;A3B&nbsp;UD</li>
+<li><strong>Quantisation:</strong> GGUF Q4_K_M</li>
+<li><strong>Runtime:</strong> llama.cpp through LM Studio native REST API</li>
+<li><strong>Context:</strong> 65,536 · <strong>Temperature:</strong> 0.3 · reasoning requested off</li>
+<li><strong>Hardware:</strong> MacBook with 48&nbsp;GB unified memory</li>
+</ul>
+
+<h3 style="font-size:.9rem;font-weight:700;color:var(--fg);margin:1rem 0 .5rem">Run metrics</h3>
+<ul>
+<li>Cleanup requests: 69.40 seconds; one complete reply; zero reported reasoning tokens</li>
+<li>Page generation time: 55.95 seconds; 2237 output tokens; 0 reported reasoning tokens</li>
+<li>Total attempts: One cleanup request and one page-generation request.</li>
+<li>Frontier-model fixes applied: GPT-6.1 Sol compared the local cleanup against the raw transcript, repaired grammar and likely transcription reversals, retained uncertainty and the heard account as hearsay, removed incoherent trailing repetitions, and mechanically inserted all 18 checked paragraphs and factual provenance. It added the missing main landmark, made raw-output references clickable, and updated the draft's check status. Phone and desktop checks passed in light and dark modes; see processing.md for details.</li>
+<li>Text left as generated: Qwen4 authored the title, standalone layout, inline CSS and supporting page structure. No image, benchmark or new argument was added. Detailed browser checks are recorded in processing.md.</li>
+</ul>
+
+<h3 style="font-size:.9rem;font-weight:700;color:var(--fg);margin:1rem 0 .5rem">Sources &amp; prompts</h3>
+<ul>
+<li>Checked prose: <a href="text.md">text.md</a></li>
+<li>Processing notes: <a href="processing.md">processing.md</a></li>
+<li>Source transcript: <a href="../../dictation/20261206-0418-post005.txt">../../dictation/20261206-0418-post005.txt</a></li>
+<li>Cleanup prompt: <a href="../../prompts/016-cleanup-post005.md">../../prompts/016-cleanup-post005.md</a></li>
+<li>Page prompt: <a href="../../prompts/017-page-post005.md">../../prompts/017-page-post005.md</a></li>
+<li>Raw cleanup reply: <a href="../../raw/016-cleanup-post005--unsloth_qwen4-35b-a3b--20261206-043541.md">unedited cleanup</a></li>
+<li>Raw page reply: <a href="../../raw/017-page-post005--unsloth_qwen4-35b-a3b--20261206-043829.md">unedited page</a></li>
+</ul>
+
+<p>The complete combined inputs—including the transcript and essay—are in archived request JSON.</p>
+
+<p><em>Note:</em> The essay is first impressions, not a controlled model benchmark. Its hearsay about a traveler being banned is not independently verified; the author's uncertainty is preserved as written.</p>
+</section>
+
+</main><!-- .page-wrap -->
+
+<footer class="site-footer">
+  <a href="../../index.html">Unified Memory</a> · installment&nbsp;005
+</footer>
+
+</body>
+</html>

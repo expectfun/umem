@@ -1,0 +1,17 @@
+Build installment 005 of Unified Memory, a personal blog about running AI models locally. You are Qwen4, the local model this essay discusses, and you must author its complete standalone page and choose its title from the essay. Return one complete HTML document, optionally in one html code fence, with no other output.
+
+Make your own design and inline CSS, without borrowing previous posts' layouts or using a framework. Aim for comfortable reading of a conversational first-person essay. Support phone widths down to 375px, desktop, automatic light/dark mode, readable contrast, visible keyboard focus, and no clipped text or horizontal overflow. Use semantic main/article/header/footer, lang=en, viewport metadata, one h1 and a meaningful meta description. Do not use JavaScript, external fonts, libraries, stylesheets or remote images. No image is requested for this post; don't invent an illustration, benchmark chart, quotations or model-generated prose to expand the essay.
+
+Site name: Unified Memory. Tagline: “it works on my machine”. Home link: ../../index.html. Date: 2026-12-06. This is an unpublished DRAFT; title is provisional until author review. Do not claim it is published or that checks have already passed.
+
+The full checked essay is appended below for context. Its wording, paragraphs and order must be preserved exactly. To avoid a long generation spent copying it, put ONLY the literal {{ESSAY_HTML}} inside a container id="post-text". We will mechanically insert the full checked essay there after this request. Do not add headings, pull quotes, summaries or commentary inside that container. All visible supporting wording should serve navigation, draft status and provenance, rather than adding arguments to the essay.
+
+End with a section id="how-made" headed “How this page was made”. Known facts:
+- The author's dictation was transcribed locally through Whisper large-v3-turbo / whisper.cpp; Qwen4 cleaned up the raw text; GPT-6.1 Sol through Happy checked it against the full text transcript. No independent listening review is claimed.
+- Your installed identifier is unsloth/qwen4-35b-a3b, displayed as Qwen4 35B A3B UD; GGUF Q4_K_M, llama.cpp through LM Studio native REST API, context 65,536, temperature 0.3, reasoning requested off, on the author's MacBook with 48 GB unified memory.
+- One cleanup request and this page request. Use literal placeholders {{CLEANUP_TIME}}, {{PAGE_TIME}}, {{ATTEMPTS}}, {{FRONTIER_FIXES}}, {{LEFT_AS_GENERATED}} for details filled after this run. Never invent run metrics or claim actual reasoning tokens without observing them.
+- You author the title, HTML, CSS and supporting layout. GPT-6.1 Sol mechanically inserts checked paragraphs and factual provenance, then makes only readability fixes justified by inspection. Do not claim it designed the page.
+- Link checked prose text.md, processing notes processing.md, source transcript ../../dictation/20261206-0418-post005.txt, cleanup prompt ../../prompts/016-cleanup-post005.md, page prompt ../../prompts/017-page-post005.md and the raw replies using {{RAW_CLEANUP}} and {{RAW_PAGE}}. The complete combined inputs including transcript/essay are in archived request JSON. Do not link audio, failed/test recordings or private absolute paths.
+- The essay is first impressions, not a controlled model benchmark. Its hearsay about a traveler being banned is not independently verified. Preserve the author's uncertainty.
+
+CHECKED ESSAY (appended verbatim when this request is sent; output {{ESSAY_HTML}} instead of copying it)

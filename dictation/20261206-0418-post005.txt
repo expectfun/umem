@@ -1,0 +1,92 @@
+Fifth post, a short one about newly released Quen for 35 billion parameters, with several
+of them active.
+A context, like a month ago I got this laptop, decent enough to run local models and by that
+time there were only 3.6 Quen models available, I installed some of them, they were getting
+old by modern standards, then like two weeks later Inklink2mini came out and people were
+raving about it and I installed it and I wrote a previous post about it.
+Now Quen 4 came out and people are raving about it and I see the post that is like dethrone
+Inklink and why would we need Inklink now, I'm not sure how reliable are these posts, the
+first days there is a lot of hype, some of it has some grounds or not.
+The thing is, I feel that because I mostly use cloud models and I only use local models
+for now like as a hobby, which when I have time, I didn't quite have enough time with Inklink,
+now that this one comes out.
+And it's like a nice problem to have, I'm not complaining, it feels great that one model,
+supposedly a better one, came out when I haven't even really tried out thoroughly the previous
+one and also I keep both of them at my disk for now, so it's not like I lose the previous
+one, just because a new one came out.
+It just takes space on the disk and that's all.
+It doesn't require spending money like when you, if you want to use different cloud models
+at the same time, you have to pay for different subscriptions and all of that.
+And here you just keep separate big files on your disk.
+So, it's an interesting experience for me, and I haven't spent enough time with this new
+crane model to save something definite about how it compares to Inklink and how really capable
+it is, but I did it some little tasks.
+It was an interesting experience and it mostly did good for a model of its size.
+So, maybe better than all the previous ones, but I'm not quite sure about it yet.
+Also it will be interesting how it will like create this page for this blog post, it also
+will be a part of test for me.
+But generally, the thing is I want to talk not about specific capabilities, but in some
+other things.
+About capabilities, if you are interested, you can probably find some benchmarks and all that
+kinds of stuff.
+I am sure people in the subreddit local LAM are currently like testing it to death and
+so on.
+I want to talk about the context and like maybe the vibes, the feelings of how does it feel
+to use a more capable model.
+It's interesting for me because I, from the beginning, when I was buying a laptop with 48
+gigabytes of unified memory, I knew that it's quite limited in what the models of that
+size can do.
+I knew that I probably would use cloud models much more, but apart from having like some
+sense of independence from the big model providers with it, I also had like another feeling which
+I wrote about in the first post, like I hope that the models that can fit on this laptop will
+get more capable over time.
+And I got a bit of feeling with Nuquen, I haven't rigorously tested so I can't say this like with
+scientific accuracy, but the feeling I get is they are getting more capable and I can describe
+it not in benchmarks but with more general words, like everybody knows that frontier cloud models
+nowadays can do some very impressive things.
+And it's impressive that even if you don't really get the full idea in your head like what do you need, you can get them like semi-coherent
+rambling speech and they will cut through your ramblings and they will understand more or less what is it that you wanted and they will understand how to split it into pieces and how to check it for quality and so on.
+And with small local models it's usually the opposite, like they can be capable of some tasks but it's like a junior who is like first day in a new company working there and like you can ask a new
+employee to like take that thing and take it over there but you can't right from the beginning give some tasks that require lots of context like write us a marketing strategy like in an hour because a new person in the company needs to really understand first like what's the product, what's the audience, what are we selling to begin with, who would like it,
+what they why do they need it, what are the advantages and downsides and all of that it like evolves over time and so big frontier models some days sometimes act like those like more senior employees who are already know the context that is needed for a task to be done and small local models usually are needed to be given very small specific and
+and preferably independent little tasks like do that specific thing in that specific way so that's why like people are using big frontier models for planning, for designing, for like things that meet that context and then use small models for implementing that stuff that the big models thought about and the thing is it like the feeling that I get with Gwen is that it's in a little
+way much smaller than way much smaller but still it's like evolving in that direction like it gets a bit more experienced employee that can take into account more than it like gets my intentions a bit better and it's fascinating to see it evolve it's it was fascinating it still is to see frontier models evolving with their capabilities jumps and it's hard to look away when you see new things that were impossible that were deemed impossible
+only some months before but here it's something very interesting with local models because of course it's something very interesting with local models because of course it's much smaller and simpler and you can't really give it the tasks that you would give to cloud models and it's not this surprising it's not such surprising because the small local model won't do things that weren't previously done by a huge one so
+there's less surprising that but it's compensated by the fact that it's like running here on your laptop and you know that those capabilities that it's getting are like yours in a way that of course they were created by other company and that company might change its mind it might stop releasing new models and so on so you depend on it to some degree but the models that are already released and downloaded for you is like can be taken away from you
+unlike the cloud ones so you can you can rely on that to much more degree and it's very liberating feeling when you see your own laptop gradually become a bit more capable experienced and that was why I bought it to begin with I wrote about it in the first post that I know the limitations of modern models but I hope that they will evolve
+and it's like fascinating in its own way it's not like this huge impressive thing like cloud model it's more like a flower that it's getting through the crack in the asphalt you see the limitations the obstacles it has to deal with and it's limited amount of memory in my case but at the same time you see that it like overcomes these obstacles and still grows maybe not as a huge giant tree but still it is growing
+And that's a very interesting feeling. First, it means that if my feelings are right, if QN4 is really more capable than previous one in a way that I feel, it means that if the current trends continue, local models will become practically useful for much more things than they currently are.
+And my laptop will become much more useful for me even with the internet turned off. And that's very promising and interesting and I would like it and I will hope that it will do so and I'm looking forward to it.
+At the same time, for now, it's not very practical. I still use cloud models for most of the stuff, but it's fascinating to look at. It's like seeing something growing in front of you and something new, something not seen before, something that's kind of new for all the humanity.
+Also, these growing capabilities are also pose some threats because I'm sure that some people will misuse them and the more capable is local model, the harder is to do something because the cloud models, at least, can like ban the users and it's like a double-edged sword.
+It's a pity because I've heard a story that Anthropic banned someone because they took their laptop on a trip to China and they banned China users and so they thought that their users should be banned even though the user doesn't live in China and was just visiting.
+And it doesn't sound fair and that sounds like a threat like anything that cloud providers give to me can be taken away any moment and getting a local model is important for me in that regard.
+At the same time, cloud providers can also ban people like criminals and it's not possible to do that with the local model.
+So, I have, I look at this model capabilities growing like with both fascination and inspiration and also dread and some it's frightening too.
+But, well, once it's obvious that like there's no turning back, it's not like it's possible to do that.
+But the second thing is, it's like both good and bad, but I'm a bit selfish that in the way that I think of it primarily in terms of my usage.
+It's like it's my laptop models that I loaded on it.
+I know that somewhere, some other people, some of which are, have nefarious purposes, don't load these models too.
+But for me, the most important thing is what I'm capable of with my laptop.
+Now I have like, I feel that I'm getting more tools at my disposal.
+And that's very inspiring feeling.
+And I think of that first.
+But generally, I'm not sure what the future will bring and neither do you.
+So, here's my old vibes, no real stuff post.
+But at least the page was created by the same Gwen4 I'm talking about.
+So, at least you can judge.
+Like it's web design skills or like thereof.
+And compare it to the previous post which were created by previous models.
+It's an interesting thing about this website.
+The pages are created by different models.
+So, let the post speak for itself maybe.
+And also maybe I'll talk more about Gwen once I get to spend more time with it and get more experience.
+That's all for now.
+That's all for now.
+Because, Господи, because it's not the case.
+That's all for now.
+Because, Господи, because it's not the case.
+Because, Господи, because it's not the case.
+Because, Господи, because it's not the case.
+That's all for now.
+Because, Господи, because it's not the case.
