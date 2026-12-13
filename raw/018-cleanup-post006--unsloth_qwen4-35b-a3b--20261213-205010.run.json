@@ -1,0 +1,12 @@
+{
+  "seconds": 91.02,
+  "output": "raw/018-cleanup-post006--unsloth_qwen4-35b-a3b--20261213-205010.md",
+  "stats": {
+    "input_tokens": 4367,
+    "total_output_tokens": 3648,
+    "reasoning_output_tokens": 0,
+    "tokens_per_second": 44.876536183082386,
+    "time_to_first_token_seconds": 9.719211
+  },
+  "has_message": true
+}

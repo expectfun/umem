@@ -1,0 +1,206 @@
+a new post is like more general than the previous ones instead of a very specific topic such as a new
+model i want to share my feelings about like the general landscape of local models and the thing is
+i think i now see an analogy of a local model landscape uh with in a different
+field you know like for years uh there's this
+contrast of the consumer facing operating system like windows and mac os and the linux
+windows is meant to work out of the box to fit the casual users to fit most people
+to be like a sensible default that works for the general workflows but it is closed proprietary
+limited in some ways it to some degree forces the vision of its creators upon you
+and for the most people that works the best but then there are the ones who
+want something else they are mostly power users who you want to use like their computers to the max who
+do not just check email and print some word documents but who want to tweak things to
+hack things to tinker to code to adapt the system to the wheel and so on
+uh one thing they want is customization the other thing they want is like the most freedom from
+corporation in different senses of the world like they don't want their operating system to be a
+proprietary one which code they cannot see they want it to be open they want it to be
+open to change like they like the idea that
+if they want they can change their own operating system however they want
+it's uh not easy so probably most of them will never do any like deep substantial stuff just some
+things closer to the surface but still it matters to them and it matters to them that they are not
+tied to a corporate entity which can
+make up its own mind to get it tomorrow in a way that they won't like they feel
+freedom and power and the sense of
+ownership and the fact that the code of the operating system is open and changeable and if they don't like
+it something that happens with their distributive in the future there's always an option to fork it and so on so
+this long detour i think is still fitting for the
+models today because i kind of see similar things with the models by default people reach for the cloud ones
+the household name is chat gpt so that's what most people think about when they think of ai and
+chat gpt is not a thing that you can host locally
+and it's like windows it's meant for the casual user it's
+meant to suit the majority of the people it's meant to be
+like accessible and
+easy they are not always succeed with that there are some weird tricky parts but mostly
+that's the thing that the casual user knows that if they type like chat.com in their browser they
+end up on a page when they can write their question and get an answer
+even though it's wrong sometimes and if they want to go
+to do more and do some agentic stuff they can install the app that's also called chat gpt and they can
+type their command there and it will do that for some reasonable price per month
+with the local models it's like the linux of llms in the sense that
+it's much more open the models themselves are open weight even if it's not always man
+open source there the data sets are mostly closed and so on but at least the weights are open
+and the apps to run them this might be open and the apps to use them in a way might be open so like
+lm studio and olama and lama cpp and pi the harness and open code and lots of different projects
+share this like vision of an open ecosystem where people are free to
+do what they think is right and it's that's an important thing for the linux user like don't
+tell me what's right or wrong i know better for what's better for me and you don't get to tell me
+which i what i should and shouldn't do it's like
+sovereignty this is the idea people who want to choose for themselves and don't let the corporation
+choose for themselves that's the same thing for both linux and local models people who
+like local models are often this have this type of thinking that i don't want some companies
+decide what's good for me and what's not they want to limit me even if when i'm doing something
+that's really good maybe i reverse engineer things but they are the things that i own so i should have the
+ability to make them work as i please and so on these are the things that bother both linux enthusiasts
+like uh another thing apart from the freedom to choose that bother them is like the ability of a regular
+person not a corporation to participate in the process to make something useful and of course regular users
+wouldn't be able to create a whole new linux distributive that substantially differs from what we already have
+at home and of course regular users won't be able to
+train a new frontier llm at home they in both cases they can mostly fine tune so the scope of their
+participation is partying is limited but still it means that not only don't corporations get to choose like
+what i can and can't do on my own computer but i also can
+create some system that suits me and share it with others
+and that's like power to the people so those feel like similarities from the optimistic side but then
+there are also limitations the thing with linux is that of course it is flexible and open and customizable and
+so on but at the same time for a long time it was
+running joke because of the problems and the hardships that the people casual people who wanted
+to use them faced because it's can be okay for someone who really enjoys tinkering with computers for all of
+his time but uh he but it
+is also not as polished or at least used to be when i last used it not as polished as the commercial systems
+people were bemoaning the problems with the sound and things like that for years
+that was
+the typical linux experience like you have the freedom to do things but you have to do it yourself
+we are like i don't know providing you some like lego bricks and you'd have to build the thing fully
+by yourself so you will like intricate errors when you get an error and it's not really
+uh easy to understand what causes it how to fix it so lots of experience with the people had with linux in
+previous years was having to deal with those issues and um
+it seems to be easier nowadays partly because the linux desktop systems got more mature but also because
+of the ai now helps that when uh an error arises you can ask your agent what is that and in part of the
+cases it will help and you won't have to deal with that anymore so there is progress but still uh like
+uh a choice is between a closed commercial system that works for most people but not for all and that
+imposes its restrictions and the wild west of like linux which gives much more freedom but
+makes people pay for their issues and so on so it's like one thing is going to the mcdonald's when
+wherever everything is made for you already and it's easy and lots of people like it but
+you have limited choice and you have to pay mcdonald's and it's not a very healthy food and the other option is
+like cooking at home where which gives you much more freedom and choice but makes you work much harder and
+and sometimes also end up with not very healthy food so these were these limitations were also known for
+years and now the situation is linux is easier with them but uh now it's how i feel about the local models
+because at least in the current situation it's really tricky you have
+different like standards and they're incompatible and some of them might be better for you than others but
+it's a real pain to understand which ones because like there are different lm inference projects
+and also different models with which are sometimes have contradicting names or something
+and uh it's
+it's not easy in that regard
+so
+the thing is my personal experience for example with the quen 4 i
+wrote about last week i've tried to download it and use it in the first day it became available and
+that could be a mistake on my part because like i ask a cloud model like there are different
+quantizations and so on which one do you think will fit my hardware and it looks at my hardware and
+it tells me okay download this one just in lm studio and i do that and then when i download that all i try to run it and lm studio
+tells me
+your hardware is not enough you have
+not enough memory and i see that it's actually probably not true because this qen4 model has a tricky
+approach when they have like 35 billions of the parameters of the model itself and then they have also 20
+gigabytes for ngram like lookup table and there is this table doesn't have to be in the
+unified memory so
+it seems like lm studio thinks that i have to load it in the memory and it won't fit
+because it's already occupied by the model itself and i see that it's not true but i can't really
+convince it and it looks like it's all due to some update that should land in the llama cpp project and
+once it's done i can update and probably the then i will be able to run a model but it's not guaranteed and i
+can probably dig deeper into it and understand more about how all it works and understand can i run it
+now and so on but i'm kind of too lazy for that because it's it's when it gets into linux territory
+when you have to deal with the issues instead of thinking just work things just working as they
+do on mac os with all its with all its limitations how they do on cloud models with all their limitations
+so i ask the model like what else can i do and it says okay download unsloth option
+and i like what the hell i've downloaded a model that was more than i think 40 gigabytes
+and now i have to download like files with this size again just because they are in a different
+format which can be used by a different desktop app or like inference engine or something
+and okay it was still the easy set for me to do i download the qn4 again in unsloth and it run there just
+fine i posted the last week's post with it but the very thing that i had to do it is like
+shows how much of a hassle it is and i had similar experience previously with when i already downloaded
+inkling to mini in the first day of it's been available and so i
+really like that i can run models locally even though they are less capable than cloud ones i really
+appreciate it i value it i think that it's a great thing that we should be doing more of that
+than it's uh when the future of the humanity depends on so but at the same time the current situation
+with the models and inference engines and other parts of infrastructure
+is tricky and complicated on the
+like
+desktop versions that i've seen so far so
+so that means that
+one lesson i learned from that is that maybe maybe it's not a good idea to install new local models
+in the first day of availability that's it's
+better to wait till the dust settles down till the all the updates to projects like lama.cpp are rolled out
+and then i can just download see what works by the time and download it also people optimize the hell
+of the models they use things like strata to get more tokens per second out of it and it's also a reason
+to wait longer until people will squeeze out more and you get more bank for the bank but it's
+it's reasonable it's not the end of the world to wait for another week or something
+but
+by the contrast astra 6.3 was launched this week and i've tried that too and it just
+worked
+they rolled it out and people who had like openai subscriptions and used
+the native harness from openai could just use it and people who relied on other
+like tools and harnesses might needed to wait a bit longer but still not
+not for long it's all like was much more streamlined
+so i had just fun time trying some small experiments with astra and i didn't have to think of
+like problems of compatibility of updates for some engines that i don't really want to dig
+deep into i don't have time for that and that's like
+an easy and convenient way just like when mac os like has an update and you can just download it and
+reboot the computer and it will show you a friendly preview of the features so you can dismiss it and
+just work with it as you did before and so on and don't occupy your brain with trying to like fix some
+things related to that so
+maybe
+the local models infrastructure will get more mature as linux linux did and it will have
+less problems like the linux problems with the sound as far as i know
+like went away mostly and i hope that
+some of the problems with local models will go away but for the time being currently it's like a choice
+between
+like the freedom and
+convenient way to use things in addition to the the capabilities and
+you don't have some like conclusions here like who's good and who's bad
+it's not working like that it's
+a trade-off a trade-off that
+people need to do and the good thing is
+with the desktop operating system you mostly have to choose
+oh you can do all boot on one computer but it's not really wide widely practiced so
+mostly
+you
+need to choose which operating system to spend your time with
+and with the cloud and local models the good thing is
+you can use both
+you can use both
+not like at the same time for the same prompt but no that's also possible i think but
+mostly like
+for different workflows like there could be
+cases in your life and you use one of those things and cases where you use another one and
+i feel that when a new model comes out and i like to participate in all the
+stuff happening around here with people like running different experiments and posting their
+results to twitter and so on that's suits the cloud models better and when i
+want to get advantage of new model but don't want to lose my nerve i probably wait out for a week and
+lose the part when people are posting memes and their results and stuff but it's okay
+so
+i'm glad that
+cloud and local models complement each other at least for the time being so
+we people can use both to some degree
+that's all i think for today
+just a general observation that might
+sound very obvious for some like why did i need to spend half an hour talking about them but also i
+see that while for some it may be obvious for like other people by the time don't really even
+understand that local models exist so i think this material could also be interesting for
+some people but that depends on their age and other characteristics
+that's the other thing that a bit bothers me in the
+discourse like the while wide
+that the information is distributed very unevenly william gibson once said future
+is already here it's just not distributed evenly and that's what i feel while
+creating these posts and thinking what is obvious for people and what what isn't
+there are people who already understand all these things much better than i do
+and there are people for whom this all will be very new and interesting and surprising
+i am doing it for the latter
+and this whole block is like lots of people will open their eyes to the local models only in the future
+there for now the they are those casual users with the windows who and chat gpt who don't even think
+think about other things but part of them will think of other things once they realize the
+the level of dependence the cloud can place on them
+so i hope this rambling which in some part is in cohering and jumping from one topic to another
+would help some of them
+so even though instead of presenting some
+straight facts about tokens per second on some other things that people may measure with benchmarks i just
+ramble a bit i think it's a useful rambling for understanding in general
+how different things relate to each other in the world such as like proprietary and open versions and so on
+that's all for today i think

@@ -1,0 +1,22 @@
+Copyedit the complete raw dictation appended below into readable Markdown paragraphs in the author's conversational voice. Preserve every substantive idea, example, analogy, qualification and the order of the argument. Remove filler, empty restarts and duplicated clauses; repair grammar, punctuation and obvious transcription errors. Do not summarize, invent arguments, impose headings, supply a title or make this a technical tutorial. Output the COMPLETE cleaned essay, then a line containing only ---NOTES---, then concise correction/uncertainty notes. No other output.
+
+This is installment 006 of Unified Memory. The topic is a personal analogy between local AI and Linux: freedom, ownership and participation, but also fragmented tooling and setup friction, contrasted with proprietary/cloud convenience. Keep the Windows/macOS/Linux framing, the McDonald's/home-cooking analogy INCLUDING the admission home cooking can also turn out unhealthy, the Qwen4 two-download story, the lesson about waiting after launch, the Astra 6.3 comparison, the ability to use both ecosystems, and the extended closing about unevenly distributed knowledge and the intended audience. Do not end at the first tentative “that's all” because the author continues with a substantive conclusion.
+
+Known names and likely ASR repairs:
+- Windows, macOS, Linux, ChatGPT, chat.com, OpenAI, Astra 6.3, Qwen4 (Quen/Qen/QN4), Inkling 2 Mini, LM Studio, Ollama, llama.cpp, Pi (agent harness), OpenCode, Unsloth.
+- “adapt the system to the wheel” means adapt it to their WILL; “in different senses of the world” means WORD; “distributive” means distribution; “partying” in the participation sentence is a false start, not an activity; “intricate errors” / “you will like intricate errors” likely means ENCOUNTER errors, flag this interpretation.
+- “get more bank for the bank” means more BANG FOR THE BUCK; “all boot” means DUAL BOOT; “lose my nerve” means lose my NERVE or NERVES in the sense of frustration; “this whole block” means this whole BLOG.
+- William Gibson's line about the future already being here but not evenly distributed may be rendered as an attributed paraphrase. Do not invent a reference, link or claim to have verified the exact quote.
+- “Strata” is an UNCERTAIN optimization name. Keep it quoted and flag it; do not silently substitute another method.
+
+Technical and meaning constraints:
+- Preserve the distinction between OPEN WEIGHTS and fully OPEN SOURCE, with training datasets often closed. The author says some apps MIGHT be open and lists ecosystem tools; do not imply all listed software, including LM Studio, is open source. Do not insert a new argument or product comparison to correct the essay; flag reservations in notes.
+- The Qwen4 account is the author's tentative understanding: about 35B model parameters and a roughly 20 GB n-gram lookup table that they think need not reside in unified memory, LM Studio's memory check, a possible llama.cpp update, and a successful Unsloth download in another format. Preserve “seems,” “probably,” “not guaranteed,” and the uncertainty over app/engine/format. Do not present this as an independently verified diagnosis, universal memory-management fact, or a measured benchmark. Do not invent which release fixed it, which first format it was, an exact memory requirement or a load instruction.
+- Preserve “I last used it” / “as far as I know” when discussing Linux polish and sound issues; do not make timeless or universal claims of unreliability or resolution.
+- The cloud/local trade-off is not a good-versus-bad verdict. Keep the acknowledgement that cloud tools also impose restrictions and local models are less capable in the author's experience.
+- Preserve the author's self-aware, sometimes rambling manner without leaving broken syntax. The “future of humanity” sentence is garbled but clearly emphasizes importance; repair only ordinary grammar and flag any uncertainty rather than inventing a stronger argument.
+- Keep the final observation that audience knowledge differs, including the author's reference to age and other characteristics; do not silently remove it because it is awkward. Do not invent a demographic conclusion.
+
+The full contents of dictation/20261213-2017-post006.txt are appended when this request is sent. The archived request JSON preserves that exact combined input. No independent audio review is claimed.
+
+RAW TRANSCRIPT

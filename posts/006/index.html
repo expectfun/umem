@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Linux of LLMs</title>
+<meta name="description" content="A personal analogy between the open-source/Linux philosophy and running local AI models—freedom, friction, and trade-offs. Installment 006 of Unified Memory.">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:#faf9f7;
+  --fg:#1a1a1a;
+  --muted:#5a5a5a;
+  --accent:#3b6e4f;
+  --rule:#c8c4bc;
+  --card-bg:#f0eeea;
+  --link:#2a5a3a;
+  --focus-ring:2px solid #2a5a3a;
+}
+
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#141414;
+    --fg:#d9d6d0;
+    --muted:#8e8b85;
+    --accent:#7db892;
+    --rule:#333;
+    --card-bg:#1e1e1e;
+    --link:#8ccaa4;
+    --focus-ring:2px solid #8ccaa4;
+  }
+}
+
+html{font-size:clamp(17px,1.15rem + 0.3vw,21px)}
+
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--fg);
+  line-height:1.72;
+  -webkit-font-smoothing:antialiased;
+}
+
+a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:.2em}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible{outline:var(--focus-ring);outline-offset:3px;border-radius:2px}
+
+.site-header,.site-footer{
+  max-width:40rem;
+  margin:0 auto;
+  padding:.8rem 1.25rem;
+}
+
+.site-header{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  gap:.3rem .9rem;
+  border-bottom:1px solid var(--rule);
+  margin-top:1rem;
+}
+
+.site-name{
+  font-weight:700;
+  font-size:1.05rem;
+  letter-spacing:-.01em;
+}
+.site-name a{text-decoration:none;color:var(--fg)}
+.tagline{font-size:.82rem;color:var(--muted);font-style:italic}
+
+main{
+  max-width:40rem;
+  margin:0 auto;
+  padding:1.6rem 1.25rem 2.4rem;
+}
+
+article header{margin-bottom:1.8rem}
+
+h1{
+  font-size:1.55rem;
+  line-height:1.28;
+  letter-spacing:-.02em;
+  margin-bottom:.35rem;
+}
+
+.meta-line{
+  font-size:.84rem;
+  color:var(--muted);
+  display:flex;
+  flex-wrap:wrap;
+  gap:.25rem .7rem;
+}
+
+.draft-badge{
+  display:inline-block;
+  background:var(--card-bg);
+  border:1px solid var(--rule);
+  border-radius:4px;
+  padding:.08em .45em;
+  font-size:.78rem;
+  color:var(--muted);
+  letter-spacing:.02em;
+}
+
+#post-text p{margin-bottom:1.15rem}
+#post-text p:last-child{margin-bottom:0}
+
+hr.sep{
+  border:none;
+  border-top:1px solid var(--rule);
+  margin:2.4rem auto;
+  max-width:6rem;
+}
+
+.site-footer{
+  border-top:1px solid var(--rule);
+  font-size:.82rem;
+  color:var(--muted);
+  padding-bottom:2rem;
+}
+
+#how-made{
+  margin-top:2.4rem;
+  background:var(--card-bg);
+  border-radius:6px;
+  padding:1.2rem 1.35rem;
+  font-size:.88rem;
+  line-height:1.65;
+}
+
+#how-made h2{
+  font-size:1rem;
+  margin-bottom:.7rem;
+  letter-spacing:-.01em;
+}
+
+#how-made ul{
+  padding-left:1.2rem;
+  list-style:disc;
+}
+
+#how-made li{margin-bottom:.55rem}
+#how-made li:last-child{margin-bottom:0}
+
+#how-made a{font-size:.84rem}
+
+.provenance-note{
+  margin-top:.9rem;
+  padding-top:.7rem;
+  border-top:1px solid var(--rule);
+  font-style:italic;
+  color:var(--muted);
+  font-size:.82rem;
+}
+
+@media(max-width:480px){
+  html{font-size:clamp(16px,1rem + 0.5vw,19px)}
+  .site-header{padding:.7rem 1rem}
+  main{padding:1.2rem 1rem 2rem}
+  #how-made{padding:1rem 1.1rem}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <span class="site-name"><a href="../../index.html">Unified Memory</a></span>
+  <span class="tagline">"it works on my machine"</span>
+</header>
+
+<main>
+<article>
+  <header>
+    <h1>The Linux of LLMs</h1>
+    <div class="meta-line">
+      <time datetime="2026-12-13">December 13, 2026</time>
+      <span>Installment 006</span>
+      <span><span class="draft-badge">Published</span></span>
+    </div>
+  </header>
+
+  <div id="post-text"><p>This post is more general than the previous ones. Instead of a very specific topic such as a new model, I want to share my feelings about the general landscape of local models. The thing is, I think I now see an analogy with a different field. For years there&#x27;s been this contrast between consumer-facing operating systems like Windows and macOS, and Linux.</p>
+<p>Windows is meant to work out of the box, to fit casual users, to fit most people, to be a sensible default that works for general workflows. But it is closed and proprietary, limited in some ways; to some degree it forces the vision of its creators upon you. For most people that works best. Then there are those who want something else—mostly power users who want to use their computers to the max, who don&#x27;t just check email and print some Word documents but want to tweak things, hack things, tinker, code, adapt the system to their will.</p>
+<p>One thing they want is customization; another is freedom from corporations in different senses of the word. They don&#x27;t want an operating system that&#x27;s proprietary, whose code they cannot see. They want it open, open to change. They like the idea that if they want, they can change their own operating system however they want. It&#x27;s not easy, so probably most of them will never do any deep, substantial stuff, just things closer to the surface. But still it matters to them that they are not tied to a corporate entity which can make up its own mind tomorrow in a way that they won&#x27;t like. They feel freedom, power and a sense of ownership from the fact that the code is open and changeable. If something happens with their distribution in the future that they don&#x27;t like, there&#x27;s always an option to fork it.</p>
+<p>This long detour, I think, still fits models today, because I see similar things. By default people reach for the cloud ones. The household name is ChatGPT, so that&#x27;s what most people think of when they think of AI. And ChatGPT is not a thing you can host locally. It&#x27;s like Windows: meant for the casual user, to suit the majority, to be accessible and easy. They don&#x27;t always succeed with that—there are some weird, tricky parts—but mostly that&#x27;s what the casual user knows: if they type chat.com in their browser, they end up on a page where they can write their question and get an answer, even though it&#x27;s wrong sometimes. If they want to do more, agentic stuff, they can install the app also called ChatGPT, type their command there, and it will do that for some reasonable price per month.</p>
+<p>With local models it&#x27;s like the Linux of LLMs: much more open. The models themselves are open-weight, even if not always fully open source; the datasets are mostly closed and so on, but at least the weights are open. The apps to run them might be open, and the apps to use them might be open. LM Studio, Ollama, llama.cpp, Pi the harness, OpenCode—lots of different projects share this vision of an open ecosystem where people are free to do what they think is right.</p>
+<p>That&#x27;s important for the Linux user: don&#x27;t tell me what&#x27;s right or wrong, I know better what&#x27;s better for me; you don&#x27;t get to tell me what I should and shouldn&#x27;t do. It&#x27;s like sovereignty: the idea that people want to choose for themselves and not let the corporation choose for them. That&#x27;s the same thing for both Linux and local models. People who like local models often have this type of thinking: I don&#x27;t want some companies to decide what&#x27;s good for me and what&#x27;s not. They want to limit me even when I&#x27;m doing something that&#x27;s really good. Maybe I reverse-engineer things, but those are things that I own, so I should have the ability to make them work as I please. These are things that bother Linux enthusiasts too.</p>
+<p>Another thing apart from freedom to choose that concerns them is the ability of a regular person, not a corporation, to participate in the process and make something useful. Of course, regular users wouldn&#x27;t be able to create a whole new Linux distribution at home that substantially differs from what we already have, and of course they won&#x27;t be able to train a new frontier LLM at home. In both cases they can mostly fine-tune, so the scope of their participation is limited. But still it means that not only do corporations not get to choose what I can and can&#x27;t do on my own computer—I also can create some system that suits me and share it with others. That&#x27;s power to the people. Those feel like similarities from the optimistic side.</p>
+<p>But then there are also limitations. Linux is flexible, open and customizable, but at the same time for a long time it was a running joke because of the problems and hardships faced by casual people who wanted to use it. It can be okay for someone who really enjoys tinkering with computers all the time, but it is also not as polished—or at least it wasn&#x27;t as polished as the commercial systems when I last used it. People were bemoaning the problems with sound and things like that for years. That was the typical Linux experience: you have the freedom to do things, but you have to do it yourself. It&#x27;s like being provided some Lego bricks and having to build the thing fully by yourself. You encounter errors, and it&#x27;s not really easy to understand what causes them or how to fix them. So a lot of people&#x27;s experience with Linux in previous years was having to deal with those issues.</p>
+<p>It seems easier nowadays, partly because Linux desktop systems have got more mature, but also because AI now helps. When an error arises, you can ask your agent, “What is that?” In some cases it will help, and you won&#x27;t have to deal with that anymore. So there is progress. But still the choice is between a closed commercial system that works for most people but not all, and imposes its restrictions, and the wild west of Linux, which gives much more freedom but makes people pay for it by dealing with issues.</p>
+<p>It&#x27;s like going to McDonald&#x27;s, where everything is made for you already: it&#x27;s easy, lots of people like it, but you have limited choice, you have to pay McDonald&#x27;s, and it&#x27;s not very healthy food. The other option is cooking at home, which gives you much more freedom and choice but makes you work much harder—and sometimes also ends up with not very healthy food.</p>
+<p>These limitations have been known for years, and now Linux has an easier time with them. But this is how I feel about local models now, because at least in the current situation it&#x27;s really tricky. You have different standards and they&#x27;re incompatible, and some of them might be better for you than others, but it&#x27;s a real pain to understand which ones. There are different LLM inference projects and also different models with sometimes contradicting names or something. It&#x27;s not easy in that regard.</p>
+<p>Take my personal experience with Qwen4, which I wrote about last week. I tried to download it and use it on the first day it became available, and that could have been a mistake on my part. I asked a cloud model: there are different quantizations and so on, which one do you think will fit my hardware? It looks at my hardware and tells me, okay, download this one in LM Studio. I do that, and then when I&#x27;ve downloaded it all and try to run it, LM Studio tells me my hardware is not enough; I don&#x27;t have enough memory.</p>
+<p>And I see that it&#x27;s actually probably not true, because this Qwen4 model has a tricky approach: they have about 35 billion parameters in the model itself, and then also 20 gigabytes for an n-gram lookup table, and this table doesn&#x27;t have to be in the unified memory. It seems like LM Studio thinks I have to load it into memory, and it won&#x27;t fit because memory is already occupied by the model itself. I think that&#x27;s not true, but I can&#x27;t really convince it. It looks like it&#x27;s all due to some update that should land in the llama.cpp project. Once it&#x27;s done, I can update and probably then I&#x27;ll be able to run the model—but it&#x27;s not guaranteed. I could probably dig deeper into it and understand more about how it all works and whether I can run it now, but I&#x27;m kind of too lazy for that. This is when it gets into Linux territory: you have to deal with the issues instead of just having things work as they do on macOS, with all its limitations, or on cloud models, with all their limitations.</p>
+<p>So I ask the model, what else can I do? It says: okay, download the Unsloth option. And I&#x27;m like, what the hell—I&#x27;ve downloaded a model that was more than, I think, 40 gigabytes, and now I have to download files of this size again just because they&#x27;re in a different format which can be used by a different desktop app or inference engine or something? Okay, it was still the easiest thing for me to do. I downloaded Qwen4 again from Unsloth and it ran just fine. I posted last week&#x27;s post with it. But the very fact that I had to do it shows how much of a hassle it is. I had a similar experience previously when I downloaded Inkling 2 Mini on the first day it became available.</p>
+<p>So I really like that I can run models locally, even though they are less capable than cloud ones. I really appreciate it, I value it. I think it&#x27;s a great thing that we should be doing more of, and that the future of humanity depends on it. But at the same time the current situation with the models, inference engines and other parts of the infrastructure is tricky and complicated in the desktop versions I&#x27;ve seen so far.</p>
+<p>One lesson I learned from that is: maybe it&#x27;s not a good idea to install new local models on the first day of availability. It&#x27;s better to wait till the dust settles, till all the updates to projects like llama.cpp are rolled out, and then I can see what works by that time and download it. Also, people optimize the hell out of the models they use. They use things like “Strata” to get more tokens per second out of them, so it&#x27;s also a reason to wait longer until people squeeze out more and you get more bang for the buck. It&#x27;s reasonable; it&#x27;s not the end of the world to wait another week or something.</p>
+<p>By contrast, Astra 6.3 was launched this week and I&#x27;ve tried that too, and it just worked. They rolled it out, and people who had OpenAI subscriptions and used the native harness from OpenAI could just use it. People who relied on other tools and harnesses might have needed to wait a bit longer, but still not for long. It was all much more streamlined. So I had a fun time trying some small experiments with Astra, and I didn&#x27;t have to think about problems of compatibility or updates for engines that I don&#x27;t really want to dig deep into. I don&#x27;t have time for that. That&#x27;s an easy and convenient way, just like when macOS has an update: you can download it, reboot the computer, and it will show you a friendly preview of the features so you can dismiss it and just work with it as you did before, without occupying your brain trying to fix things related to that.</p>
+<p>Maybe the local-model infrastructure will get more mature as Linux did, and it will have fewer problems. The Linux problems with sound, as far as I know, mostly went away, and I hope some of the problems with local models will go away. But for the time being it&#x27;s a choice between freedom and a convenient way to use things, in addition to the capabilities. I don&#x27;t have conclusions here about who&#x27;s good and who&#x27;s bad; it doesn&#x27;t work like that. It&#x27;s a trade-off people need to make.</p>
+<p>The good thing is that with desktop operating systems you mostly have to choose. You can dual-boot on one computer, but that&#x27;s not really widely practiced, so mostly you need to choose which operating system to spend your time with. With cloud and local models, the good thing is you can use both. Not at the same time for the same prompt—though that&#x27;s also possible, I think—but mostly for different workflows. There could be cases in your life where you use one of those things and cases where you use another.</p>
+<p>I feel that when a new model comes out and I&#x27;d like to participate in all the stuff happening around it—people running different experiments and posting their results to Twitter and so on—that suits cloud models better. When I want to take advantage of a new local model but don&#x27;t want to lose my nerve, I&#x27;ll probably wait a week and miss the part where people are posting memes and their results, but it&#x27;s okay. So I&#x27;m glad that cloud and local models complement each other, at least for the time being, so we can use both to some degree.</p>
+<p>That&#x27;s all, I think, for today. Just a general observation that might sound very obvious to some: why did I need to spend half an hour talking about it? But I also see that while it may be obvious for some, other people at this point don&#x27;t really even understand that local models exist. So I think this material could be interesting for some people, but that depends on their age and other characteristics.</p>
+<p>That&#x27;s the other thing that bothers me a bit in the wider discourse: information is distributed very unevenly. William Gibson once said the future is already here, it&#x27;s just not evenly distributed, and that&#x27;s what I feel while creating these posts and thinking about what is obvious for people and what isn&#x27;t. There are people who already understand all these things much better than I do, and there are people for whom this will be very new, interesting and surprising. I am doing it for the latter.</p>
+<p>Lots of people will open their eyes to local models only in the future. For now they are those casual users with Windows and ChatGPT who don&#x27;t even think about other things. But some of them will think of other things once they realize the level of dependence the cloud can place on them. So I hope this rambling, which in some parts is incoherent and jumps from one topic to another, will help some of them.</p>
+<p>Even though instead of presenting straight facts about tokens per second or other things people may measure with benchmarks, I just ramble a bit, I think it&#x27;s useful rambling for understanding in general how different things relate to each other in the world, such as proprietary and open versions and so on. That&#x27;s all for today, I think.</p></div>
+</article>
+
+<hr class="sep">
+
+<section id="how-made" aria-label="Provenance and production notes">
+  <h2>How this page was made</h2>
+  <ul>
+    <li>The author dictated the essay; Whisper large-v3-turbo / whisper.cpp transcribed it locally; local Qwen4 cleaned up the raw transcript; GPT-6.1 Sol through Happy compared the result with the full source text. No independent listening review is claimed.</li>
+    <li>Installed model unsloth/qwen4-35b-a3b, displayed as Qwen4 35B A3B UD, GGUF Q4_K_M, llama.cpp through LM Studio native REST API, context 65,536, temperature 0.3, reasoning requested off, output budget 10,000; author's MacBook with 48 GB unified memory. No cloud model generated the layout or CSS.</li>
+    <li>This page and its title are authored by Qwen4 35B A3B UD. GPT-6.1 Sol mechanically inserts checked prose and factual metadata, then checks readability and makes only necessary fixes.</li>
+    <li>Cleanup time: 91.02 seconds; one complete reply; zero reported reasoning tokens · Page time: 56.33 seconds; 2132 output tokens; 0 reported reasoning tokens · Attempts: One cleanup request and one page-generation request. · Frontier fixes: GPT-6.1 Sol compared the local cleanup with the full source transcript, repaired grammar and likely transcription errors, restored uncertainty, removed an invented opening sentence, and mechanically inserted all 24 checked paragraphs and factual provenance. See processing.md for interpretations and page checks. · Left as generated: Qwen4 authored the title, standalone layout, inline CSS and supporting page structure. No image, benchmark or new argument was added. Detailed browser checks are recorded in processing.md.</li>
+  </ul>
+
+  <p style="margin-top:.85rem">Provenance links:</p>
+  <ul>
+    <li><a href="../../dictation/20261213-2017-post006.txt">Source dictation transcript</a></li>
+    <li><a href="text.md">Checked prose (text.md)</a></li>
+    <li><a href="processing.md">Processing notes (processing.md)</a></li>
+    <li><a href="../../prompts/018-cleanup-post006.md">Cleanup instructions</a></li>
+    <li><a href="../../prompts/019-page-post006.md">Page instructions</a></li>
+    <li><a href="../../raw/018-cleanup-post006--unsloth_qwen4-35b-a3b--20261213-205010.md">Raw cleanup reply</a></li>
+    <li><a href="../../raw/019-page-post006--unsloth_qwen4-35b-a3b--20261213-205401.md">Raw page reply</a></li>
+  </ul>
+
+  <p class="provenance-note">This is a personal analogy about freedom, convenience and launch-day friction, not a controlled comparison. Before publication, the author confirmed the names Strata and n-gram lookup table. The memory-management account remains the author's understanding of the installation experience.</p>
+</section>
+</main>
+
+<footer class="site-footer">
+  <p><a href="../../index.html">Unified Memory</a> — "it works on my machine"</p>
+</footer>
+
+</body>
+</html>
