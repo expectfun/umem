@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Laptop Keeps Blooming</title>
+<meta name="description" content="How local voice generation arrived as an unexpected use case during a video project, and why owning it locally matters. Installment 007 of Unified Memory.">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:#faf9f7;
+  --text:#1a1a1a;
+  --muted:#5a5a5a;
+  --accent:#3b5e2b;
+  --rule:#d4d0c8;
+  --card-bg:#f0eeea;
+  --link:#2e6b1a;
+  --focus-ring:2px solid #2e6b1a;
+}
+
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#141414;
+    --text:#d9d6d0;
+    --muted:#8a8780;
+    --accent:#8cbf6e;
+    --rule:#2a2a2a;
+    --card-bg:#1e1e1e;
+    --link:#a3d48c;
+    --focus-ring:2px solid #a3d48c;
+  }
+}
+
+html{font-size:100%}
+
+body{
+  font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.72;
+  -webkit-font-smoothing:antialiased;
+}
+
+a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:0.15em}
+a:hover{text-decoration-style:wavy}
+a:focus-visible{outline:var(--focus-ring);outline-offset:3px;border-radius:2px}
+
+.site-header{
+  max-width:42rem;
+  margin:0 auto;
+  padding:2.5rem 1.25rem 0;
+}
+
+.site-name{
+  font-size:1.6rem;
+  font-weight:700;
+  letter-spacing:-0.02em;
+}
+
+.site-name a{color:var(--text);text-decoration:none}
+.site-name a:hover{color:var(--accent)}
+
+.tagline{
+  font-style:italic;
+  color:var(--muted);
+  font-size:0.95rem;
+  margin-top:0.15rem;
+}
+
+.breadcrumb{
+  max-width:42rem;
+  margin:1.8rem auto 0;
+  padding:0 1.25rem;
+  font-size:0.85rem;
+  color:var(--muted);
+}
+
+.breadcrumb a{color:var(--muted)}
+.breadcrumb a:hover{color:var(--accent)}
+
+article.post{
+  max-width:42rem;
+  margin:0 auto;
+  padding:1.2rem 1.25rem 3rem;
+}
+
+.draft-badge{
+  display:inline-block;
+  font-family:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:0.72rem;
+  text-transform:uppercase;
+  letter-spacing:0.08em;
+  color:var(--muted);
+  border:1px solid var(--rule);
+  padding:0.15em 0.6em;
+  border-radius:3px;
+  margin-bottom:0.7rem;
+}
+
+h1{
+  font-size:clamp(1.55rem,4vw,2.1rem);
+  line-height:1.22;
+  letter-spacing:-0.02em;
+  margin-bottom:0.35rem;
+}
+
+.post-meta{
+  color:var(--muted);
+  font-size:0.88rem;
+  margin-bottom:2rem;
+}
+
+#post-text p{margin-bottom:1.15em}
+#post-text p:last-child{margin-bottom:0}
+
+hr.section-rule{
+  border:none;
+  border-top:1px solid var(--rule);
+  max-width:42rem;
+  margin:0 auto;
+}
+
+section.how-made{
+  max-width:42rem;
+  margin:0 auto;
+  padding:2.5rem 1.25rem 3rem;
+  font-size:0.88rem;
+  color:var(--muted);
+  line-height:1.65;
+}
+
+section.how-made h2{
+  font-size:1.05rem;
+  color:var(--text);
+  margin-bottom:0.9rem;
+  letter-spacing:-0.01em;
+}
+
+section.how-made p{margin-bottom:0.85em}
+section.how-made ul{
+  padding-left:1.3em;
+  margin-bottom:0.85em;
+}
+section.how-made li{margin-bottom:0.45em}
+
+.provenance-links{
+  list-style:none;
+  padding-left:0 !important;
+}
+
+.provenance-links a{font-size:0.84rem}
+
+footer.site-footer{
+  max-width:42rem;
+  margin:0 auto;
+  padding:1.5rem 1.25rem 3rem;
+  font-size:0.82rem;
+  color:var(--muted);
+  border-top:1px solid var(--rule);
+}
+
+footer.site-footer a{color:var(--muted)}
+footer.site-footer a:hover{color:var(--accent)}
+
+@media(max-width:480px){
+  .site-header{padding-top:1.5rem}
+  article.post{padding-top:0.8rem}
+  body{line-height:1.68}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-name"><a href="../../index.html">Unified Memory</a></div>
+  <p class="tagline">"it works on my machine"</p>
+</header>
+
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <a href="../../index.html">← Unified Memory</a>
+</nav>
+
+<article class="post">
+  <header>
+    <span class="draft-badge">Published · Installment 007</span>
+    <h1>The Laptop Keeps Blooming</h1>
+    <p class="post-meta"><time datetime="2026-12-20">20 December 2026</time></p>
+  </header>
+
+  <div id="post-text"><p>When I was buying the laptop, I understood that local LLMs are quite limited — that the general-purpose abilities I could tap into would hit a limit soon. At the same time, I understood there are specialized use cases where local neural networks might be quite enough, but I wasn&#x27;t sure what they were or what I would need. For example, I had heard about local OCR, but I don&#x27;t do OCR often, so I thought it might be a really successful use case for those who need it, just not for me. I was curious what use cases might arise in my life, and this week one more arrived that I hadn&#x27;t quite thought of before.</p>
+<p>I was tinkering with a possible video. It hasn&#x27;t been fully created yet; it&#x27;s at some prototype stage, so I&#x27;ll see if it comes together as I intend, and if it does, it will become a polished video. It has a human idea and some human writing, but then it needs AI-generated video and audio.</p>
+<p>While I was working on that, local voice generation didn&#x27;t occur to me at all, because I knew that even the best generated voices still lack something compared to human voices. So I felt that if you&#x27;re doing a video with a generated voice, it should be the best of the best — ElevenLabs, I guess, or something like that. They&#x27;re one of the obvious leaders and they&#x27;re all cloud-based. If even the cloud-based models are still somewhat lacking, it made no sense to me to go to the local models. Isn&#x27;t it obvious they&#x27;ll be worse off, and you don&#x27;t want to let your audience hear that?</p>
+<p>But here&#x27;s the thing: I didn&#x27;t think about it myself — the cloud LLM made me think about it. When you&#x27;re working on a video and you don&#x27;t have an exact full script yet, and you&#x27;re iteratively making it better as you go, looking at samples and excerpts to see what&#x27;s working and what&#x27;s not, and then taking the next step based on what you already saw, you will obviously need to generate audio files that get discarded later. You&#x27;ll change the words, edit them somewhere, cut somewhere, add somewhere, rephrase somewhere, and that might mean quite a lot of temporary files before you get to the final ones.</p>
+<p>And if it&#x27;s a cloud-based service you&#x27;re using, and you&#x27;re paying by token, paying as you go, it might add up. Generally voice generation is cheap compared to video generation and so on, but still, if you do lots of takes that might lead to some substantial price overall, and you&#x27;re paying for things that are going to be discarded anyway.</p>
+<p>So in this case the cloud LLM suggested to me: what if we use local voice generation on the laptop for these temporary files? We&#x27;ll try things out, try different wording, see how it works with the video, and once we have the final version of what we exactly want to say, and we probably won&#x27;t need to change it anymore, then we can turn to the cloud models and have them make that final version. So we&#x27;ll only use it once, for the final version that the audience will actually hear, and we won&#x27;t pay for all the temporary stuff. That sounds much more reasonable, and I hadn&#x27;t thought of it in advance.</p>
+<p>But I wasn&#x27;t sure what the state of local voice generation is at this point, how bad or good it is compared to ElevenLabs and other leaders. So we just tried. I already had one model for that on my laptop; I don&#x27;t even remember when I downloaded it or what for, but it was there already.</p>
+<p>The cloud model also suggested what other local models for voice generation we could try, and it suggested that we just build a small program that runs locally on my laptop. It takes a prompt and lets you choose among the models installed on the laptop, so you can enter the same prompt, try it with different models, and compare the results, and hear what sounds better in your particular case with your text.</p>
+<p>So apart from the free local voice generation models I knew were out there, it also created, ad hoc for my particular case, a simple program. I didn&#x27;t even ask for that; I didn&#x27;t even prompt it to build this program. The cloud model was smart enough to just understand that it might be useful for me to compare, and it built it as we went, easily. Of course, that level of smartness is a cloud level — I wouldn&#x27;t get it with a local LLM. Qwen4 probably wouldn&#x27;t suggest by itself to build me such a program. But now that I have such a program, I can just turn the Wi-Fi off and use it locally with my local voice generation models.</p>
+<p>Then we also talked with the cloud models about evaluating the results, and we came to the conclusion that there are local models that can perceive audio natively, such as Gemma. It&#x27;s an omni model in that regard: it can take audio files as an input and say something about them. So Gemma might be used for automatically evaluating the audio files and comparing different voice generation models. We weren&#x27;t quite sure how useful that would be, but we decided to try, and the cloud model just added a new tab to our simple voice studio program — not for generation but for evaluation. There you choose not a model to generate voice, but a model that takes the audio as an input. So our small, simple studio program grew a bit.</p>
+<p>For now I actually prefer comparing the results just manually, by listening to them. But if I need to evaluate lots of things in the future, that will become too cumbersome to do manually, and I might use that instead.</p>
+<p>And now all of a sudden I have three voice generation models on my laptop — Kokoro, Qwen3-TTS VoiceDesign and Caramel-2 — and a program to use all of them, and also different models for evaluation. The thing is, I wasn&#x27;t thinking about any of that in the slightest when I was buying the laptop. I didn&#x27;t know that it might come, or where I might need something like that. That was a surprise.</p>
+<p>It also turns out that the state of local voice generation — as with all voice generation — is not what I would dream of, but it turned out to be maybe better than I expected. I was trying to do a specific voice: something like the voice of a narrator in a British nature documentary. That&#x27;s a very specific requirement, very distinct, very noticeable, the kind of thing people recognize. And it turns out that some of the local voice generation models can do that to some degree. So you don&#x27;t just get a generic robotic voice that is somewhat human but the same for any request. You can have more specific, unusual voices, and they adhere to your prompt with various levels of success with different models.</p>
+<p>But still, it&#x27;s good enough for that draft, preliminary work, when you aren&#x27;t yet generating the final version for the audience but you also want to hear not just the words you wrote, but hear them in that specific direction of voice. So it&#x27;s not some life-changing experience, but it&#x27;s a useful experience, and it&#x27;s a surprising experience.</p>
+<p>And it gives this strange feeling when the laptop you bought is kind of slowly blooming in front of you, like you see more things it&#x27;s capable of and you didn&#x27;t know they were already there. I like that, and I think I will probably find more in the future. I&#x27;m still in the second month with this laptop; I&#x27;m still maybe scratching the surface of what it&#x27;s capable of when it comes to running neural networks locally.</p>
+<p>I&#x27;m also quite sure that these things will get better over time, and it also gets better at such a pace that, since I mostly work with cloud models, I hardly have time to follow the pace of the local progress closely. I already wrote a blog post about Inkling 2 Mini coming out and then Qwen4 coming out, and I still haven&#x27;t got the time to play with them thoroughly. But now I&#x27;ve read that a new model by Mistral has come out: NemoChonk, in two variants, the smallest one being NemoChonk Nano and the larger one NemoChonk Flash, from their Mistral 5 family. The thing is, I don&#x27;t even know if it could possibly run on this laptop. Maybe it&#x27;s too big; maybe there are ways to run it on this laptop, but I didn&#x27;t even quite have time to do that, because if I haven&#x27;t even really tried Qwen4 yet, then what&#x27;s the point of trying to go through the setup of a new model again and dealing with the complications that arise, if I don&#x27;t really have time to use it?</p>
+<p>At the same time, that could feel like something purposeless — what&#x27;s the point of it all if I don&#x27;t use the models while they&#x27;re getting better? But I think it&#x27;s the other way around. I think it&#x27;s quite great that while I don&#x27;t have time to really dig into that, it keeps getting better, because I know that a day might arise when I will need to deal with it much more thoroughly, and I want it to be as good as possible by that time.</p>
+<p>The other news of this week was Anthropic restricting access for doing ML research using their models. They put it quite frankly: that future versions of Opus will restrict working on things like pre-training new LLMs, even small ones, and even work like tokenizer research, which sounds really innocent to me. I don&#x27;t really think you can reach some dangerous artificial superintelligence by splitting strings into tokens in a different way, so it sounds a bit crazy. And Anthropic is currently getting a lot of hate for this kind of behavior, for pulling up the ladder after they&#x27;ve climbed it, to not let other people reach such heights.</p>
+<p>I understand that local models are very far off from helping with AI research in a really meaningful way. They&#x27;re probably nothing compared to frontier models by Anthropic in that regard. But still, the very behavior of those corporations, which restrict access to capabilities on a whim, showcases how important it is to squeeze everything out of the local models that can possibly be good for people like me who want to use it for good. Of course, there are concerns about using them for nefarious purposes. But still, when I&#x27;m thinking about me and my laptop: what if I get cut off by Anthropic from capabilities that I need? I want the local models at that moment to help me with them as much as possible.</p>
+<p>So this whole local voice generation stuff, coming back to that, is not only a kind of temporary, preliminary work that will be discarded — it is good that it does that, but it is also a fallback. ElevenLabs is good for now, but it&#x27;s still the cloud option, and you can&#x27;t fully rely on them being available in the future in all the kinds of approaches that you want and need. So I also want the local voice generation to be as good as possible for when I will need it. And if it gets to the point where I won&#x27;t need to use ElevenLabs at all, and won&#x27;t need to pay even the small amounts that are currently needed, that would also be really nice: to create stuff on my laptop without relying on external providers and their restrictions. That&#x27;s what I&#x27;d like, so I hope that the local models I can run on the laptop will evolve in voice generation and in other regards. Voice generation is one more frontier that I&#x27;d like to see pushed.</p>
+<p>Because the thing is, people also criticize voice generation a lot, because it can be used for deepfakes and some AI slop and stuff like that, and I agree that it does get used that way. But at the same time, here&#x27;s a problem that I have. First, I can&#x27;t really do the voice work myself, sounding like a British nature documentary. And even if I could, if I needed that for some project of mine, it would be really inconvenient without AI. You probably could do it with websites like Fiverr before, finding a person, but sounding like a British nature documentary is not something every person in the world could do. That&#x27;s one reason why I need voice generation. And second, I just dislike my own voice, so I don&#x27;t want to put it in audio and video available online, just for that reason. It&#x27;s subjective, it&#x27;s an opinionated way, but it&#x27;s my way. I want to use a generated voice not because it&#x27;s as good as human or something, but just because I don&#x27;t quite like my own. So it&#x27;s the lesser of two evils for me.</p>
+<p>And having a local voice generation — it&#x27;s funny, but it&#x27;s like getting your own voice. It&#x27;s a metaphor that&#x27;s been used for lots of things, like having a voice, and it&#x27;s what matters for a lot of people in the world in a lot of different senses. But it&#x27;s kind of one more sense for me. I can put blog posts on the internet like I do with this one, so there&#x27;s no problem for me with the text, and it&#x27;s not a problem for me when I talk and it gets transcribed, my voice into the text, and people don&#x27;t hear the voice — they just read the text as is, which is the thing with this post: I&#x27;m talking to get it. But I have a problem with putting my own voice online, and local voice generation is somewhat of a solution to that — not a full one, but still helpful for me. And local voice generation is like getting your voice to be really yours, independent of the cloud providers that could cut off your voice. That sounds horrible when you come to think of it, being cut off from your voice, even if you can go to a competitor and create a similar one. So I think that it is important to me in that regard.</p>
+<p>So local voice generation might sound like some simple, unnecessary thing, but while it just helps me with drafts of video projects for now, it is also important for me potentially in that other regard: that maybe someday, if 3D avatars become better and I could create a video avatar that wouldn&#x27;t look creepy and uncanny-valley style, maybe I could, for example, create a YouTube channel with that 3D avatar and voice it locally. And that would be important for me, like that would be having a voice online in this sense. So I kind of feel that I need it, and then the only thing that currently limits me is the state of 3D avatars, where they look bad even when they&#x27;re made with cloud services, not to mention the local ones. So maybe that will change too, and maybe, in addition to this blog post, I will be able to go on a stream without making my voice heard, which I don&#x27;t want, but still having a voice. That might be useful for me in the future. Let&#x27;s see how it goes.</p></div>
+</article>
+
+<hr class="section-rule">
+
+<section id="how-made" class="how-made">
+  <h2>How this page was made</h2>
+
+  <p>The author dictated the essay; Whisper large-v3-turbo / whisper.cpp transcribed it locally; local Qwen4 cleaned up the raw transcript; Claude Opus 5 through Happy compared the result with the full source text. No independent listening review is claimed.</p>
+
+  <p>Installed model: unsloth/qwen4-35b-a3b, displayed as Qwen4 35B A3B UD, GGUF Q4_K_M, llama.cpp through LM Studio native REST API, context 65,536, temperature 0.3, reasoning requested off, output budget 10,000; author's MacBook with 48 GB unified memory. No cloud model generated the layout or CSS.</p>
+
+  <p>This page and its provisional title are authored by Qwen4 running locally. Claude Opus 5 mechanically inserts the checked prose and factual metadata, then checks readability and makes only necessary fixes.</p>
+
+  <ul>
+    <li>Cleanup elapsed time: 136.83 seconds; one complete reply; zero reported reasoning tokens</li>
+    <li>Page build elapsed time: 109.61 seconds; 2264 output tokens; 0 reported reasoning tokens</li>
+    <li>Total attempts: One cleanup request and one page-generation request.</li>
+    <li>Frontier-model fixes applied: Claude Opus 5 compared the local cleanup with the full source transcript, removed an invented opening sentence, restored dropped qualifications, repaired grammar and likely transcription errors, split long paragraphs, corrected one sentence in which Qwen credited this page to the reviewer, and mechanically inserted all 23 checked paragraphs and factual provenance. See processing.md for interpretations and page checks.</li>
+    <li>Passages left as generated: Qwen4 authored the title, standalone serif layout, inline CSS, colours and page structure, including the status badge, breadcrumb and run-metadata list. No image, audio sample, benchmark or new argument was added. Detailed browser checks are recorded in processing.md.</li>
+  </ul>
+
+  <p><strong>Provenance</strong></p>
+  <ul class="provenance-links">
+    <li><a href="text.md">Checked prose (text.md)</a></li>
+    <li><a href="processing.md">Processing notes (processing.md)</a></li>
+    <li><a href="../../dictation/20261220-1306-post007.txt">Source dictation transcript</a></li>
+    <li><a href="../../prompts/020-cleanup-post007.md">Cleanup instructions</a></li>
+    <li><a href="../../prompts/021-page-post007.md">Page instructions</a></li>
+    <li><a href="../../raw/020-cleanup-post007--unsloth_qwen4-35b-a3b--20261220-133823.md">Raw cleanup reply</a></li>
+    <li><a href="../../raw/021-page-post007--unsloth_qwen4-35b-a3b--20261220-134220.md">Raw page reply</a></li>
+  </ul>
+
+  <p>This is one person's account of an unexpected use case and informal trials, not a controlled comparison or an evaluation of any voice model. The author's local comparison tool is a personal scratch program, not a released product. The Anthropic policy account is the author's reported reading and opinion.</p>
+</section>
+
+<footer class="site-footer">
+  <a href="../../index.html">Unified Memory</a> — installment 007
+</footer>
+
+</body>
+</html>

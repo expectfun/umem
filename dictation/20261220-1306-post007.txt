@@ -1,0 +1,163 @@
+So, the 7th post is about the local voice generation and in general new use cases and
+scenarios for using local models.
+The thing is, when I was buying a laptop I understood that the local LLMs are quite limited,
+so the ability of general LLMs that I will tap into will hit a limit soon, but at the same
+time I understood that there are like specialized use cases where local neural networks might
+be quite enough, but I was not sure like what are they and what do I need, because for example
+I've heard about local OCR but I don't do OCR often, so I thought that it might be a really
+successful use case for those who need it but not for me, so I wasn't sure and I was curious
+like what use cases might arise in my life and this week one more arrived that I didn't
+quite thought of before.
+I was tinkering with some possible video, it hasn't been fully created yet, it's in some
+prototype stage, so I will see if it comes up as I intend and if it does it will become a
+polished video and it's with a human idea and some human writing but then it needs AI generated
+video and audio and while I was working on that I didn't think of
+the local voice generation at all by myself because I knew that even the best generated voices still are
+lacking compared to the human voices so I felt that even if you are doing a video with the generated
+voice used it should be like the best of the best so 11 labs I guess or something like that
+they are one of the obvious leaders and they are all cloud-based and so if even the cloud-based models
+still are somewhat lacking it made no sense for me to go to the local models like isn't it obvious
+they will be worse off and you don't want to let your audience hear that
+but here's the thing I didn't think about myself but the cloud-llm made me think about it
+the thing is when you are working on a on some video and you don't have like an exact full
+script yet and you are iteratively make it better as you go and you are looking at some samples and
+excerpts and see what's working and what's not and then you
+do the next step judging on what you already saw the thing is you will obviously need to
+generate audio files that will be discarded later you will
+change the words you will edit them somewhere you will cut somewhere you will add somewhere somewhere
+you will rephrase and that might mean quite a lot of temporary files till you get to the final ones
+and the thing is if like it's a cloud-based service you are using and if you are using it
+if you are paying like by token if you are paying as you go it might add up so generally
+voice generation is cheap compared to like video generation and so on but still if you do lots of
+takes that might lead to some substantial price overall and you are paying for the things that
+are going to be discarded anyway so in this case a cloud llm suggested to me like what if we use
+a local voice generation on a laptop for these temporary files we will try out things we will
+try different wording try see how it works with video and so on and once we will have a final version of
+what we are exactly want to say and we will probably not need to change it anymore then we will we can
+turn to the cloud models and make them use that final version so we'll only will use will be once for
+the final version that the audience will actually hear and we will not pay for all the temporary stuff
+and that sounds much more reasonable and i didn't thought of it in advance and but i wasn't sure like
+what's the state of local voice generation at this point how bad or good it is compared to 11 labs and other
+leaders so we just tried and i already had one model for that on my laptop already i
+don't remember when did i even download it and for what but it was there already and also the cloud
+model lm suggested to me we what other local models for voice generation can we try and it also suggested
+that we just built some small program and it did local that runs locally on my laptop and it takes a prompt
+and it lets you choose among the models installed on the laptop so you can compare
+you can enter the same prompt and try it with different models installed and then you can compare the results
+and hear what sounds better in your particular case with your text so apart from the free
+local voice generation models that i knew that was there it also created like ad hoc for my particular case
+a simple program i didn't even ask for that i didn't even prompt it to do this program the cloud model
+was smart enough to just understand that it might be useful for me to compare and i just built it just
+as it went by uh like easily and um of course that's that level of smartness is a cloud level i wouldn't get
+it with uh the local llm like quin4 probably wouldn't suggest by itself to build me such a program
+but now that i have such a program i can just turn the wi-fi off and use it locally with my local voice
+generation models uh and then um we also talked with the cloud models about like evaluating the results
+and uh we also came to the conclusion that there are local models that can perceive audio natively such as
+gemma it's uh omni model in that regard it can take audio files as an input and say something about them
+so gemma might be used for auto automatically evaluating the audio files and comparing different
+voice generation audio models and it's not like quite sure we weren't quite sure how useful would it be in
+that but we decided to try and the cloud model just added to our simple like voice studio program a new
+tab not for generation but for evaluation and then you can choose not a model to generate voice but a
+model that will take it there's an input but also a cloud model and uh so uh our small simple studio
+program grew a bit and uh so i uh actually for now prefer to comparing the results just manually by
+adhering to them but if i will need in the future like to evaluate maybe lots of stuff that will become too
+cumbersome to do manually or something like that i might use that and um now all of a sudden i have
+like three voice generation models on my laptop and a program to use all of them and also uh
+different models for evaluation and the thing is i wasn't thinking about all of that in the slightest
+when i was buying a laptop i didn't know that they might come when where i might need something like
+that and that was a surprise and also it turns out that the stage of the local voice generation is uh
+as with all voice generation it's not what i would like dream of but it turned out to be maybe better than i
+expected because i was trying to do some specific voice uh like uh something like a voice of a narrator in a
+british nature documentary and it has a specific um it's like very specific requirement that's um
+very distinct like very uh noticeable like that's what people recognize and uh it turns out that some of the
+the local voice generation models can do that to some degree so you don't just get a generic robotic voice
+that is somewhat like human but is the same for any
+request you can have some
+more specific and usual voices and it adheres to your prompt with various level of success
+with different models but still um you know good enough for those that like draft preliminary work when
+you don't yet uh aren't yet generating the final version for the audience but you also want to uh hear
+not just the words you wrote but hear them in that specific direction of the uh
+uh voice so it's uh it's uh it's not some life-changing experience but it's um a useful experience and it's a surprising experience and it
+uh gets this strange feeling when the laptop you bought is like
+kind of slowly blooming in front of you like you see in more things it's capable of and you didn't
+knew they were already there so uh i like that and i think i will probably find more in the future and
+i am still on the second month with this laptop i'm still maybe scratching the surface of what it's
+capable of regarding running neural networks locally and uh i'm also quite sure to
+with these things like with generation will also get better over time and it also gets better at such
+a degree that since i mostly work with cloud models i hardly have time to
+follow the pace of the progress closely locally because i already wrote a blog post about
+the inkling to mini coming out and then quen 4 coming out and i still
+didn't got time to play with them thoroughly but also now i've read that a new model by
+mistral comes out like nemo chunk and two
+variants and the smallest one nemo chunk nano
+since five fifth version of them all i don't recall exactly but the thing is
+i don't even know if it could possibly run on this laptop maybe it's too big maybe there are ways to
+run it on this laptop but i didn't even quite have time to do that because like if i hadn't even
+really tried the qn4 yet then what's the point of trying to like going through the setup of a new model
+again and deal with the complications that arise if i don't really have time to use it but at the same time
+that could probably have
+felt like something like purposeless when why
+what's the point of it all if i don't use the models uh while they are getting better but uh
+i think it's the other way around i think it's uh quite great that while i don't have time to
+uh really dig into that it keeps getting better because i know that a day might arise when i will
+need to deal with it much more thoroughly and i want it to be as good as possible by the time because
+the other news of this week was anthropic was restricting access for doing ml research using
+their models they put it like quite frankly that the future versions of opus will restrict
+working on it with things like pre-training new llms even small ones and even work like tokenizer research
+which sounds really innocent for me i i don't really think you can reach some dangerous
+artificial super intelligence by splitting strings into tokens in a different way so it sounds a bit
+crazy and anthropic is currently is getting a lot of hate for this kind of behavior for like pulling a
+ladder after they have climbing up to not let other people switch such heights and i understand that local
+models are very far off from helping with AI research in a really meaningful way they are probably nothing
+compared to frontier models by anthropic in that regard but still but still the very behavior of those
+corporations which restrict access to the capabilities on a whim it showcases how important it is to
+get to squeeze everything out of the local models that can possibly be good for for people like me who
+wanted to use it for good of course there are like uh concerns about using them for
+nefarious purposes but still for me like uh i am when i'm thinking about me and my laptop what if i get
+cut off from capabilities that i need by anthropic i want uh the local models at that model at that moment to
+help me with them as much as possible so this whole local voice generation stuff coming back to that it's not
+just not only a kind of temporary preliminary work that will be discarded it it is good that it does that
+but also it is a fallback 11 labs are good for now but still are there the cloud option you can't fully
+rely on them being available in the future in all kinds of uh approaches that you want and need so i also want
+the local voice generation to be as good as possible for when i will need it and also it if it will get
+to the point where i won't need to use 11 labs at all and i won't need them to pay even the small amounts
+that i uh that are currently needed that also would be really nice like to create stuff on my laptop without
+relying on external providers and their restrictions is what i'd like to so i hope that the local models
+that i can run on the laptop will evolve in voice generation and in other regards and
+the voice generation is uh one more uh frontier that i'd like to see pushed um because the thing is uh i
+people also like talk a lot of they criticize voice generation because it can be used for deepfakes
+and uh some ai slope and stuff like that and i'm uh agree that it does but at the same time here's a
+problem that i have no first i can't really do the voice work like sounding like a british nature documentary
+even if i could and uh if i need that for some project of mine if it would be
+really inconvenient without ai you probably could do it with websites like fiverr before
+and finding a person but it's sounding like a british nature documentary is not also as
+what every person on the world could do what every person on the world could do and that's one thing
+why i need the voice generation and second is that i just dislike my own voice so i don't
+want to put it in them audio and video available online just for that reason it's subjective it's
+opinionated way but it's my way it's um i want to use generated voice not because it's as good as human
+or something but just because i don't quite like my own and there's uh so there's like
+the better of two evils for me uh so it's also having a local voice generation it's like
+it's funny but it's like getting your own voice it's a metaphor that's been used for lots of things
+like having a voice and it's what matters for a lot of people in the world in a lot of different senses
+but it's kind of one more sense for me like i can put blog posts on the internet like i do with this one
+so it's there's no problem with me with the text and it's not problem with me with the text when i talk
+and then it gets transcribed my voice into the text and people don't hear the voice they just read the
+text as is the thing with this post i'm talking uh to get it uh but i have a problem with putting my
+own voice online and uh local voice generation like is voice generation is a somewhat of a solution to that
+not a full one but still helpful for me and local voice generation is like getting your voice to be
+like really yours like independent of the cloud providers that could cut off your voice that sounds
+horrible when you come to think of it like being cut off your voice even if you can go to a competitor
+create a similar one so i think that it is important to me in that regard so local voice generation might
+sound like some simple unnecessary thing but
+while just helping me with drafts of video projects for now it is also important for me potentially in that
+regard that maybe someday if like 3d avatars will become better in some regard and i could create a
+video avatar that wouldn't look creepy and uncanny valley style maybe i could for example like create
+a youtube channel with that 3d avatar and voice it locally and that would be important for me like that
+would be having a voice online in this sense so i kind of feel that i need it and then the only thing that
+that's currently like
+limits me is that state of like 3d avatars
+where they are look bad even when they are made with cloud services not to mention the local ones
+so maybe that will change also and maybe in addition to this blog post i will be able to
+like going on a stream without making my voice heard which i don't want to but still having a voice
+and so on that might be useful for me in the future let's see how it goes
+Thank you.
